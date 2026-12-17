@@ -710,7 +710,7 @@
     <div class="animate-slide-up bg-surface border border-borderline w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-2xl">
       <div class="px-5 py-4 border-b border-borderline flex items-center justify-between">
         <h3 class="text-lg font-bold text-white">Portal Settings</h3>
-        <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surfacehover transition">
+        <button onclichtk="closeSettingsModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surfacehover transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -726,6 +726,20 @@
             <input id="settingsOmdbKey" type="text" placeholder="Enter OMDb API key..."
               class="flex-1 bg-cinema border border-borderline focus:border-gold rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
             <button type="button" onclick="saveApiKeys()" class="px-4 py-2.5 rounded-xl bg-gold hover:bg-yellow-400 text-cinema font-bold text-xs transition">
+              Save
+            </button>
+          </div>
+        </div>
+        <!-- TMDB API Key -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-matt">TMDB API Key (Discover &amp; Posters)</label>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Used for the Discover New spinner and auto-fetching posters.
+          </p>
+          <div class="flex gap-2">
+            <input id="settingsTmdbKey" type="text" placeholder="Enter TMDB v3 API key..."
+              class="flex-1 bg-cinema border border-borderline focus:border-matt rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+            <button type="button" onclick="saveApiKeys()" class="px-4 py-2.5 rounded-xl bg-matt hover:bg-sky-400 text-cinema font-bold text-xs transition">
               Save
             </button>
           </div>

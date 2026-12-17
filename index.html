@@ -663,7 +663,10 @@
   </div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-2xl bg-slate-800 border border-slate-600 text-xs font-bold text-white shadow-2xl"></div>
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-2xl bg-slate-800 border border-slate-600 text-xs font-bold text-white shadow-2xl flex items-center gap-3">
+    <span id="toastMsg"></span>
+    <button id="toastUndoBtn" class="hidden px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-gold font-extrabold transition">Undo</button>
+  </div>
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script type="module">
@@ -793,7 +796,7 @@
       { rank: 69, title: 'Jurassic Park', year: 1993, imdbId: 'tt0107290', rating: 8.2 },
       { rank: 70, title: 'The Truman Show', year: 1998, imdbId: 'tt0120382', rating: 8.2 },
       { rank: 71, title: 'Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb', year: 1964, imdbId: 'tt0057012', rating: 8.3 },
-      { rank: 72, title: 'Memento', year: 2000, imdbId: 'tt0209144', rating: 8.4 },
+      { rank: 72, title: 'American Beauty', year: 1999, imdbId: 'tt0169547', rating: 8.3 },
       { rank: 73, title: 'Oldboy', year: 2003, imdbId: 'tt0364569', rating: 8.3 },
       { rank: 74, title: 'Princess Mononoke', year: 1997, imdbId: 'tt0119698', rating: 8.3 },
       { rank: 75, title: 'Once Upon a Time in the West', year: 1968, imdbId: 'tt0064116', rating: 8.5 },
@@ -988,12 +991,46 @@
     ];
 
     // ---------- Helpers ----------
-    function showToast(msg) {
+    let _undoAction = null;
+    function showToast(msg, onUndo = null) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
+      const msgEl = document.getElementById('toastMsg');
+      const undoBtn = document.getElementById('toastUndoBtn');
+      if (msgEl) msgEl.textContent = msg;
+      else el.textContent = msg;
+
+      _undoAction = onUndo;
+      if (undoBtn) {
+        if (onUndo) {
+          undoBtn.classList.remove('hidden');
+          undoBtn.onclick = () => {
+            const fn = _undoAction;
+            _undoAction = null;
+            el.classList.add('hidden');
+            if (fn) fn();
+          };
+        } else {
+          undoBtn.classList.add('hidden');
+          undoBtn.onclick = null;
+        }
+      }
+
       el.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        _undoAction = null;
+      }, onUndo ? 5500 : 2600);
+    }
+
+    function normalizeDateKey(d) {
+      if (!d) return '';
+      const s = String(d).trim();
+      const iso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (iso) return `${iso[1]}-${iso[2].padStart(2, '0')}-${iso[3].padStart(2, '0')}`;
+      const us = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (us) return `${us[3]}-${us[1].padStart(2, '0')}-${us[2].padStart(2, '0')}`;
+      return s;
     }
 
     function normalizeTitle(t) {
@@ -1188,7 +1225,16 @@
       }
 
       list.sort((a, b) => {
-        if (sort === 'date_desc') return (b.dateWatched || '').localeCompare(a.dateWatched || '');
+        if (sort === 'date_desc') {
+          const da = normalizeDateKey(a.dateWatched);
+          const db = normalizeDateKey(b.dateWatched);
+          if (da && !db) return -1;
+          if (!da && db) return 1;
+          if (da !== db) return db.localeCompare(da);
+          const yd = (b.year ?? 0) - (a.year ?? 0);
+          if (yd !== 0) return yd;
+          return (a.title || '').localeCompare(b.title || '');
+        }
         if (sort === 'matt_desc') return (b.mattRating ?? -1) - (a.mattRating ?? -1);
         if (sort === 'stacie_desc') return (b.stacieRating ?? -1) - (a.stacieRating ?? -1);
         if (sort === 'imdb_desc') return (b.imdbRating ?? -1) - (a.imdbRating ?? -1);
@@ -1263,7 +1309,7 @@
                 <p class="text-[11px] text-slate-400 truncate mt-0.5">${m.year || ''} ${m.imdbRating ? '• IMDb ' + m.imdbRating : ''}</p>
               </div>
               <div class="flex gap-1.5 mt-2">
-                <button onclick="markAsWatchedUnrated('${m.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold">✓ Watched</button>
+                <button onclick="markAsWatchedUnrated('${m.id}')" class="px-2.5 py-1.5 rounded-lg bg-surfacehover hover:bg-slate-700 border border-borderline text-slate-200 text-[10px] font-bold">Mark Watched</button>
                 <button onclick="openEditMovieModal('${m.id}', 'watched')" class="px-2.5 py-1.5 rounded-lg bg-matt/15 hover:bg-matt/25 text-matt text-[10px] font-bold">Rate</button>
               </div>
             </div>
@@ -1361,8 +1407,8 @@
                     ✓ ${matched.skipRating ? 'Watched • Unrated' : `M:${fmtScore(matched.mattRating)} S:${fmtScore(matched.stacieRating)}`}
                   </button>`
                 : `
-                  <button onclick="quickCheckOffRef('${ref.imdbId}', '${ref.title.replace(/'/g, "\\'")}', ${ref.year}, ${ref.rating}, 'watched_unrated')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-[11px] font-bold">✓ Watched</button>
-                  <button onclick="quickCheckOffRef('${ref.imdbId}', '${ref.title.replace(/'/g, "\\'")}', ${ref.year}, ${ref.rating}, 'watchlist')" class="px-2.5 py-1.5 rounded-lg bg-surfacehover hover:bg-slate-700 border border-borderline text-slate-200 text-[11px] font-bold">+ Watchlist</button>
+                  <button onclick="quickCheckOffRef('${ref.imdbId}', '${ref.title.replace(/'/g, "\\'")}', ${ref.year}, ${ref.rating}, 'watched_unrated')" class="px-2.5 py-1.5 rounded-lg bg-surfacehover hover:bg-slate-700 border border-borderline text-slate-200 text-[11px] font-bold">Mark Watched</button>
+                  <button onclick="quickCheckOffRef('${ref.imdbId}', '${ref.title.replace(/'/g, "\\'")}', ${ref.year}, ${ref.rating}, 'watchlist')" class="px-2.5 py-1.5 rounded-lg bg-surfacehover hover:bg-slate-700 border border-borderline text-slate-300 text-[11px] font-bold">+ Watchlist</button>
                   <button onclick="openAddPrefilled('${ref.imdbId}', '${ref.title.replace(/'/g, "\\'")}', ${ref.year}, ${ref.rating})" class="px-2.5 py-1.5 rounded-lg bg-matt/15 hover:bg-matt/25 text-matt text-[11px] font-bold">Rate</button>
                 `}
             </div>
@@ -1456,7 +1502,7 @@
               ${matched
                 ? `<button onclick="openEditMovieModal('${matched.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] font-bold">✓ Watched</button>`
                 : `
-                  <button onclick="quickCheckOffRef('${ref.imdbId}', '${ref.title.replace(/'/g, "\\'")}', ${ref.year}, ${ref.imdbRating}, 'watched_unrated')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] font-bold">✓</button>
+                  <button onclick="quickCheckOffRef('${ref.imdbId}', '${ref.title.replace(/'/g, "\\'")}', ${ref.year}, ${ref.imdbRating}, 'watched_unrated')" class="px-2.5 py-1.5 rounded-lg bg-surfacehover hover:bg-slate-700 border border-borderline text-slate-200 text-[11px] font-bold">Mark Watched</button>
                   <button onclick="openAddPrefilled('${ref.imdbId}', '${ref.title.replace(/'/g, "\\'")}', ${ref.year}, ${ref.imdbRating})" class="px-2.5 py-1.5 rounded-lg bg-matt/15 text-matt text-[11px] font-bold">Rate</button>
                 `}
             </div>
@@ -1478,6 +1524,9 @@
 
     window.quickCheckOffRef = async function(imdbId, title, year, imdbRating, mode) {
       let target = movies.find(m => (imdbId && m.imdbId === imdbId) || normalizeTitle(m.title) === normalizeTitle(title));
+      const existedBefore = !!target;
+      const prevSnapshot = target ? { ...target } : null;
+
       if (target) {
         target.status = mode === 'watchlist' ? 'watchlist' : 'watched';
         if (mode === 'watched_unrated') {
@@ -1497,7 +1546,22 @@
         movies.unshift(target);
       }
       await saveMovieToCloud(target);
-      showToast(mode === 'watchlist' ? `Added "${title}" to Watchlist` : `Checked off "${title}" as Watched`);
+      const createdId = target.id;
+      showToast(
+        mode === 'watchlist' ? `Added "${title}" to Watchlist` : `Checked off "${title}" as Watched`,
+        async () => {
+          if (existedBefore && prevSnapshot) {
+            const idx = movies.findIndex(x => x.id === prevSnapshot.id);
+            if (idx >= 0) movies[idx] = prevSnapshot;
+            await saveMovieToCloud(prevSnapshot);
+          } else {
+            movies = movies.filter(x => x.id !== createdId);
+            await deleteMovieFromCloud(createdId);
+          }
+          refreshAllViews();
+          showToast(`Undid "${title}"`);
+        }
+      );
       refreshAllViews();
     };
 

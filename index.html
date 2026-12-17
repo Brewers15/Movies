@@ -666,7 +666,33 @@
   <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-2xl bg-slate-800 border border-slate-600 text-xs font-bold text-white shadow-2xl"></div>
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ---------- Firebase Setup ----------
+    const firebaseConfig = {
+      apiKey: "AIzaSyDiSwuPS6d6h6xkqZKTNCV30j--eqPwmHc",
+      authDomain: "movie-portal-d0737.firebaseapp.com",
+      projectId: "movie-portal-d0737",
+      storageBucket: "movie-portal-d0737.firebasestorage.app",
+      messagingSenderId: "572039151592",
+      appId: "1:572039151592:web:e05a8f2cbed8a89557ee5d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const moviesColRef = collection(db, 'movies');
+    const settingsDocRef = doc(db, 'settings', 'config');
+
     // ---------- State ----------
     let movies = [];
     let omdbKey = '';
@@ -676,32 +702,33 @@
     let imdb250Filter = 'all';
     let parsedCsvRows = [];
     let pendingDeleteId = null;
+    let isCloudReady = false;
 
-    const POSTER_FALLBACK = "https://placehold.co/300x450/0f172a/475569?text=No+Poster";
+    const POSTER_FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="0 0 200 300"><rect width="200" height="300" fill="#0f172a"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="14" font-weight="bold">NO POSTER</text></svg>`
+    );
 
-    // Curated 2026 Oscar Best Picture Nominees
     const OSCARS_2026 = [
-      { title: 'Train Dreams', year: 2025, imdbId: 'tt29768334', imdbRating: 7.7 },
-      { title: 'Sinners', year: 2025, imdbId: 'tt31193180', imdbRating: 7.9 },
-      { title: 'Bugonia', year: 2025, imdbId: 'tt12300742', imdbRating: 7.4 },
-      { title: 'One Battle After Another', year: 2025, imdbId: 'tt30144839', imdbRating: 8.1 },
-      { title: 'Marty Supreme', year: 2025, imdbId: 'tt32916440', imdbRating: 7.6 },
-      { title: 'Sentimental Value', year: 2025, imdbId: 'tt27714581', imdbRating: 7.8 },
-      { title: 'F1', year: 2025, imdbId: 'tt16311594', imdbRating: 7.5 },
-      { title: 'Frankenstein', year: 2025, imdbId: 'tt1312221', imdbRating: 7.6 },
-      { title: 'The Secret Agent', year: 2025, imdbId: 'tt27847051', imdbRating: 7.5 },
       { title: 'Hamnet', year: 2025, imdbId: 'tt14905854', imdbRating: 7.8 },
+      { title: 'Sinners', year: 2025, imdbId: 'tt31193180', imdbRating: 7.9 },
+      { title: 'Sentimental Value', year: 2025, imdbId: 'tt27714581', imdbRating: 7.8 },
+      { title: 'Train Dreams', year: 2025, imdbId: 'tt29768334', imdbRating: 7.7 },
+      { title: 'Bugonia', year: 2025, imdbId: 'tt12300742', imdbRating: 7.4 },
+      { title: 'Marty Supreme', year: 2025, imdbId: 'tt32916440', imdbRating: 7.6 },
+      { title: 'One Battle After Another', year: 2025, imdbId: 'tt30144839', imdbRating: 7.7 },
+      { title: 'F1', year: 2025, imdbId: 'tt16311594', imdbRating: 7.5 },
+      { title: 'Frankenstein', year: 2025, imdbId: 'tt1312221', imdbRating: 7.5 },
+      { title: 'The Secret Agent', year: 2025, imdbId: 'tt27847051', imdbRating: 7.4 },
     ];
 
-    // Built-in IMDb Top 250 Reference List (core canonical entries #1-#250)
     const IMDB_TOP_250 = [
       { rank: 1, title: 'The Shawshank Redemption', year: 1994, imdbId: 'tt0111161', rating: 9.3 },
       { rank: 2, title: 'The Godfather', year: 1972, imdbId: 'tt0068646', rating: 9.2 },
       { rank: 3, title: 'The Dark Knight', year: 2008, imdbId: 'tt0468569', rating: 9.0 },
       { rank: 4, title: 'The Godfather Part II', year: 1974, imdbId: 'tt0071562', rating: 9.0 },
       { rank: 5, title: '12 Angry Men', year: 1957, imdbId: 'tt0050083', rating: 9.0 },
-      { rank: 6, title: "Schindler's List", year: 1993, imdbId: 'tt0108052', rating: 9.0 },
-      { rank: 7, title: 'The Lord of the Rings: The Return of the King', year: 2003, imdbId: 'tt0167260', rating: 9.0 },
+      { rank: 6, title: 'The Lord of the Rings: The Return of the King', year: 2003, imdbId: 'tt0167260', rating: 9.0 },
+      { rank: 7, title: "Schindler's List", year: 1993, imdbId: 'tt0108052', rating: 9.0 },
       { rank: 8, title: 'Pulp Fiction', year: 1994, imdbId: 'tt0110912', rating: 8.9 },
       { rank: 9, title: 'The Lord of the Rings: The Fellowship of the Ring', year: 2001, imdbId: 'tt0120737', rating: 8.9 },
       { rank: 10, title: 'The Good, the Bad and the Ugly', year: 1966, imdbId: 'tt0060196', rating: 8.8 },
@@ -817,6 +844,121 @@
     function avg(arr) {
       if (!arr.length) return null;
       return arr.reduce((a, b) => a + b, 0) / arr.length;
+    }
+
+    function persistMovies() {
+      try {
+        localStorage.setItem('movie_portal_movies', JSON.stringify(movies));
+      } catch (err) {
+        console.error('Failed to save movies to localStorage:', err);
+      }
+    }
+
+    function setSyncStatus(text, isLive = false) {
+      const el = document.getElementById('syncStatus');
+      if (!el) return;
+      el.textContent = text;
+      el.className = `text-[11px] truncate ${isLive ? 'text-emerald-400 font-semibold' : 'text-slate-400'}`;
+    }
+
+    function refreshAllViews() {
+      renderWatched();
+      renderWatchlist();
+      renderRankings();
+      renderOscars();
+      renderStats();
+    }
+
+    async function saveMovieToCloud(movieObj) {
+      persistMovies();
+      try {
+        await setDoc(doc(db, 'movies', String(movieObj.id)), movieObj, { merge: true });
+      } catch (err) {
+        console.error('Cloud save failed:', err);
+        showToast('Saved locally (cloud sync retry needed)');
+      }
+    }
+
+    async function deleteMovieFromCloud(id) {
+      persistMovies();
+      try {
+        await deleteDoc(doc(db, 'movies', String(id)));
+      } catch (err) {
+        console.error('Cloud delete failed:', err);
+        showToast('Deleted locally (cloud sync failed)');
+      }
+    }
+
+    async function saveMoviesBatchToCloud(movieList) {
+      persistMovies();
+      const CHUNK_SIZE = 400;
+      for (let i = 0; i < movieList.length; i += CHUNK_SIZE) {
+        const batch = writeBatch(db);
+        const slice = movieList.slice(i, i + CHUNK_SIZE);
+        slice.forEach(m => {
+          batch.set(doc(db, 'movies', String(m.id)), m, { merge: true });
+        });
+        await batch.commit();
+      }
+    }
+
+    function startCloudSync() {
+      setSyncStatus('Connecting to cloud...');
+
+      // 1. Live sync for Settings (OMDb & TMDB keys)
+      onSnapshot(settingsDocRef, (snap) => {
+        if (snap.exists()) {
+          const data = snap.data() || {};
+          if (data.omdbKey !== undefined) {
+            omdbKey = data.omdbKey || '';
+            try { localStorage.setItem('movie_portal_omdb_key', omdbKey); } catch {}
+          }
+          if (data.tmdbKey !== undefined && data.tmdbKey) {
+            tmdbKey = data.tmdbKey;
+            try { localStorage.setItem('movie_portal_tmdb_key', tmdbKey); } catch {}
+          }
+          const omdbEl = document.getElementById('settingsOmdbKey');
+          const tmdbEl = document.getElementById('settingsTmdbKey');
+          if (omdbEl && document.activeElement !== omdbEl) omdbEl.value = omdbKey || '';
+          if (tmdbEl && document.activeElement !== tmdbEl) tmdbEl.value = tmdbKey || '';
+        }
+      }, (err) => {
+        console.error('Settings sync error:', err);
+      });
+
+      // 2. Live sync for Movies collection
+      onSnapshot(moviesColRef, (snapshot) => {
+        isCloudReady = true;
+        const cloudMovies = snapshot.docs.map(d => {
+          const data = d.data() || {};
+          return {
+            ...data,
+            id: d.id,
+            title: data.title || '',
+            year: data.year ?? null,
+            imdbId: data.imdbId || '',
+            runtime: data.runtime ?? null,
+            genre: data.genre || '',
+            imdbRating: data.imdbRating ?? null,
+            mattRating: data.mattRating ?? null,
+            stacieRating: data.stacieRating ?? null,
+            status: data.status || 'watched',
+            dateWatched: data.dateWatched || '',
+            pickedBy: data.pickedBy || '',
+            skipRating: !!data.skipRating,
+            poster: data.poster || '',
+            notes: data.notes || '',
+          };
+        });
+
+        movies = cloudMovies;
+        persistMovies();
+        setSyncStatus(`☁️ Live Synced (${movies.length} movies)`, true);
+        refreshAllViews();
+      }, (err) => {
+        console.error('Movies sync error:', err);
+        setSyncStatus('Offline Cache (Cloud unavailable)', false);
+      });
     }
 
     // ---------- Navigation ----------
@@ -1143,29 +1285,27 @@
     };
 
     // ---------- Quick Check-off Helpers ----------
-    window.markAsWatchedUnrated = function(id) {
+    window.markAsWatchedUnrated = async function(id) {
       const m = movies.find(x => x.id === id);
       if (!m) return;
       m.status = 'watched';
       m.skipRating = true;
       m.dateWatched = m.dateWatched || new Date().toISOString().slice(0, 10);
+      await saveMovieToCloud(m);
       showToast(`Marked "${m.title}" as Watched (Unrated)`);
-      renderWatchlist();
-      renderWatched();
-      renderRankings();
-      renderOscars();
+      refreshAllViews();
     };
 
-    window.quickCheckOffRef = function(imdbId, title, year, imdbRating, mode) {
-      const existing = movies.find(m => (imdbId && m.imdbId === imdbId) || normalizeTitle(m.title) === normalizeTitle(title));
-      if (existing) {
-        existing.status = mode === 'watchlist' ? 'watchlist' : 'watched';
+    window.quickCheckOffRef = async function(imdbId, title, year, imdbRating, mode) {
+      let target = movies.find(m => (imdbId && m.imdbId === imdbId) || normalizeTitle(m.title) === normalizeTitle(title));
+      if (target) {
+        target.status = mode === 'watchlist' ? 'watchlist' : 'watched';
         if (mode === 'watched_unrated') {
-          existing.skipRating = true;
-          existing.dateWatched = existing.dateWatched || new Date().toISOString().slice(0, 10);
+          target.skipRating = true;
+          target.dateWatched = target.dateWatched || new Date().toISOString().slice(0, 10);
         }
       } else {
-        movies.unshift({
+        target = {
           id: 'm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
           title, year, imdbId, imdbRating,
           status: mode === 'watchlist' ? 'watchlist' : 'watched',
@@ -1173,13 +1313,12 @@
           mattRating: null, stacieRating: null,
           dateWatched: mode === 'watched_unrated' ? new Date().toISOString().slice(0, 10) : '',
           pickedBy: '', genre: '', runtime: null, poster: '', notes: '',
-        });
+        };
+        movies.unshift(target);
       }
+      await saveMovieToCloud(target);
       showToast(mode === 'watchlist' ? `Added "${title}" to Watchlist` : `Checked off "${title}" as Watched`);
-      renderRankings();
-      renderOscars();
-      renderWatched();
-      renderWatchlist();
+      refreshAllViews();
     };
 
     // ---------- Stats Dashboard & Drill-Down ----------
@@ -1487,7 +1626,7 @@
       document.getElementById('formRatingInputs').classList.toggle('pointer-events-none', skip);
     };
 
-    window.saveMovieForm = function(e) {
+    window.saveMovieForm = async function(e) {
       e.preventDefault();
       const id = document.getElementById('formMovieId').value;
       const skipRating = document.getElementById('formSkipRating').checked;
@@ -1517,12 +1656,9 @@
       if (idx >= 0) movies[idx] = movieObj;
       else movies.unshift(movieObj);
 
+      await saveMovieToCloud(movieObj);
       closeMovieModal();
-      renderWatched();
-      renderWatchlist();
-      renderRankings();
-      renderOscars();
-      renderStats();
+      refreshAllViews();
 
       // Trigger animated Verdict Reveal when rated
       if (movieObj.status === 'watched' && !movieObj.skipRating && (movieObj.mattRating != null || movieObj.stacieRating != null)) {
@@ -1650,16 +1786,23 @@
       if (tmdbEl) tmdbEl.value = tmdbKey || '';
       document.getElementById('settingsModal').classList.remove('hidden');
     };
+
     window.closeSettingsModal = () => document.getElementById('settingsModal').classList.add('hidden');
 
-    window.saveApiKeys = function() {
+    window.saveApiKeys = async function() {
       omdbKey = document.getElementById('settingsOmdbKey')?.value.trim() || '';
       tmdbKey = document.getElementById('settingsTmdbKey')?.value.trim() || '';
       try {
         localStorage.setItem('movie_portal_omdb_key', omdbKey);
         localStorage.setItem('movie_portal_tmdb_key', tmdbKey);
       } catch {}
-      showToast('API keys saved!');
+      try {
+        await setDoc(settingsDocRef, { omdbKey, tmdbKey }, { merge: true });
+        showToast('API keys synced to all devices!');
+      } catch (err) {
+        console.error('Failed to sync API keys:', err);
+        showToast('API keys saved locally (cloud sync failed)');
+      }
     };
 
     // ---------- TMDB Auto-Fill & Posters ----------
@@ -1683,19 +1826,29 @@
 
     window.fetchMissingPosters = async function() {
       if (!tmdbKey) { showToast('Add your TMDB key first.'); return; }
-      let count = 0;
+      const updated = [];
+      showToast('Fetching missing posters...');
       for (const m of movies) {
         if (m.poster) continue;
         try {
           const res = await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${tmdbKey}&query=${encodeURIComponent(m.title)}&year=${m.year || ''}`);
           const data = await res.json();
           const path = data.results?.[0]?.poster_path;
-          if (path) { m.poster = `https://image.tmdb.org/t/p/w342${path}`; count++; }
+          if (path) {
+            m.poster = `https://image.tmdb.org/t/p/w342${path}`;
+            updated.push(m);
+          }
         } catch {}
       }
-      try { localStorage.setItem('movie_portal_movies', JSON.stringify(movies)); } catch {}
+      if (updated.length) {
+        try {
+          await saveMoviesBatchToCloud(updated);
+        } catch (err) {
+          console.error('Poster batch sync failed:', err);
+        }
+      }
       renderWatched(); renderWatchlist();
-      showToast(`Fetched ${count} missing poster${count === 1 ? '' : 's'}!`);
+      showToast(`Fetched & synced ${updated.length} missing poster${updated.length === 1 ? '' : 's'}!`);
     };
 
     // ---------- IMDb CSV Import / Export ----------
@@ -1726,10 +1879,20 @@
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        parsedCsvRows = parseCSVText(String(reader.result || ''));
-        const newCount = parsedCsvRows.filter(r => r['Title'] && !movies.some(m => (r['Const'] && m.imdbId === r['Const']) || normalizeTitle(m.title) === normalizeTitle(r['Title']))).length;
-        const dupeCount = Math.max(0, parsedCsvRows.length - newCount);
+      reader.onload = (ev) => {
+        parsedCsvRows = parseCSVText(String(ev.target?.result || ''));
+        let newCount = 0;
+        let dupeCount = 0;
+        parsedCsvRows.forEach(r => {
+          const title = r['Title'];
+          if (!title) return;
+          const type = (r['Title Type'] || '').toLowerCase();
+          if (type && !type.includes('movie')) return;
+          const imdbId = r['Const'] || '';
+          const exists = movies.some(m => (imdbId && m.imdbId === imdbId) || normalizeTitle(m.title) === normalizeTitle(title));
+          if (exists) dupeCount++;
+          else newCount++;
+        });
         document.getElementById('csvStatNew').textContent = newCount;
         document.getElementById('csvStatDupes').textContent = dupeCount;
         document.getElementById('imdbPreviewCard').classList.remove('hidden');
@@ -1737,17 +1900,17 @@
       reader.readAsText(file);
     };
 
-    window.runImdbCsvImport = function() {
-      let added = 0;
-      parsedCsvRows.forEach(r => {
+    window.runImdbCsvImport = async function() {
+      const newlyAdded = [];
+      parsedCsvRows.forEach((r, idx) => {
         const title = r['Title'];
         if (!title) return;
         const type = (r['Title Type'] || '').toLowerCase();
         if (type && !type.includes('movie')) return;
         const imdbId = r['Const'] || '';
         if (movies.some(m => (imdbId && m.imdbId === imdbId) || normalizeTitle(m.title) === normalizeTitle(title))) return;
-        movies.push({
-          id: 'csv-' + Date.now() + '-' + added,
+        const newMovie = {
+          id: 'csv-' + Date.now() + '-' + idx,
           title,
           year: Number(r['Year']) || null,
           imdbId,
@@ -1762,13 +1925,27 @@
           pickedBy: '',
           poster: '',
           notes: '',
-        });
-        added++;
+        };
+        movies.push(newMovie);
+        newlyAdded.push(newMovie);
       });
+
       document.getElementById('imdbPreviewCard').classList.add('hidden');
       closeSettingsModal();
-      renderWatched(); renderRankings(); renderStats();
-      showToast(`Imported ${added} movies to Matt's ratings!`);
+      refreshAllViews();
+
+      if (newlyAdded.length) {
+        showToast(`Syncing ${newlyAdded.length} movies to cloud...`);
+        try {
+          await saveMoviesBatchToCloud(newlyAdded);
+          showToast(`Imported & synced ${newlyAdded.length} movies to all devices!`);
+        } catch (err) {
+          console.error('CSV cloud sync failed:', err);
+          showToast(`Imported ${newlyAdded.length} movies locally (cloud sync failed)`);
+        }
+      } else {
+        showToast('No new movies to import.');
+      }
     };
 
     window.exportCSV = function() {
@@ -1783,7 +1960,7 @@
     };
 
     // ---------- Init ----------
-    window.addEventListener('DOMContentLoaded', () => {
+    function initApp() {
       try {
         const savedOmdb = localStorage.getItem('movie_portal_omdb_key');
         const savedTmdb = localStorage.getItem('movie_portal_tmdb_key');
@@ -1794,18 +1971,28 @@
       } catch {
         movies = [...SEED_MOVIES];
       }
-      document.getElementById('confirmActionBtn').addEventListener('click', () => {
-        if (pendingDeleteId) {
-          movies = movies.filter(m => m.id !== pendingDeleteId);
-          try { localStorage.setItem('movie_portal_movies', JSON.stringify(movies)); } catch {}
-          showToast('Movie deleted');
-        }
+
+      document.getElementById('confirmActionBtn').addEventListener('click', async () => {
+        const idToDelete = pendingDeleteId;
         closeConfirmModal();
         closeMovieModal();
-        renderWatched(); renderWatchlist(); renderRankings(); renderOscars(); renderStats();
+        if (idToDelete) {
+          movies = movies.filter(m => m.id !== idToDelete);
+          await deleteMovieFromCloud(idToDelete);
+          showToast('Movie deleted from all devices');
+          refreshAllViews();
+        }
       });
+
       switchTab('watched');
-    });
+      startCloudSync();
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>

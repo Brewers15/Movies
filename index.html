@@ -8,12 +8,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Movie Portal" />
-  <meta name="theme-color" content="#0b0e14" />
+  <meta name="theme-color" content="#0b0f19" />
   <title>Matt &amp; Stacie's Movie Portal</title>
 
   <!-- Inline SVG Favicon & Apple Touch Icon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0e14'/%3E%3Crect x='6' y='6' width='88' height='88' rx='18' fill='%23151a24' stroke='%23232a3a' stroke-width='4'/%3E%3Cpath d='M70 25l6 12H66l-6-12h-6l6 12H50l-6-12h-6l6 12H34l-6-12h-4c-3.3 0-6 2.7-6 6v38c0 3.3 2.7 6 6 6h52c3.3 0 6-2.7 6-6V25H70z' fill='%23f5c518'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b0e14'/%3E%3Crect x='10' y='10' width='160' height='160' rx='32' fill='%23151a24' stroke='%23232a3a' stroke-width='6'/%3E%3Cpath d='M126 48l10 20h-18l-10-20H98l10 20H90L80 48H70l10 20H62L52 48h-8c-5.5 0-10 4.5-10 10v64c0 5.5 4.5 10 10 10h92c5.5 0 10-4.5 10-10V48h-20z' fill='%23f5c518'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f19'/%3E%3Crect x='6' y='6' width='88' height='88' rx='18' fill='%23131a2a' stroke='%231e293b' stroke-width='4'/%3E%3Cpath d='M70 25l6 12H66l-6-12h-6l6 12H50l-6-12h-6l6 12H34l-6-12h-4c-3.3 0-6 2.7-6 6v38c0 3.3 2.7 6 6 6h52c3.3 0 6-2.7 6-6V25H70z' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b0f19'/%3E%3Crect x='10' y='10' width='160' height='160' rx='32' fill='%23131a2a' stroke='%231e293b' stroke-width='6'/%3E%3Cpath d='M126 48l10 20h-18l-10-20H98l10 20H90L80 48H70l10 20H62L52 48h-8c-5.5 0-10 4.5-10 10v64c0 5.5 4.5 10 10 10h92c5.5 0 10-4.5 10-10V48h-20z' fill='%23fbbf24'/%3E%3C/svg%3E" />
 
   <!-- Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,13 +29,13 @@
         extend: {
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
           colors: {
-            obsidian: '#0b0e14',
-            slatecard: '#151a24',
-            slatehover: '#1b2230',
-            borderline: '#232a3a',
+            cinema: '#0b0f19',
+            surface: '#131a2a',
+            surfacehover: '#1a2338',
+            borderline: '#1e293b',
             matt: '#38bdf8',
             stacie: '#fb7185',
-            imdb: '#f5c518',
+            gold: '#fbbf24',
           }
         }
       }
@@ -43,9 +43,8 @@
   </script>
 
   <style>
-    /* Native mobile feel & dark cinema styling */
     html, body {
-      background-color: #0b0e14;
+      background-color: #0b0f19;
       color: #f1f5f9;
       font-family: 'Inter', system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
@@ -56,49 +55,53 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none;
+      height: 6px; border-radius: 999px; background: #1e293b; outline: none;
+    }
     input[type="range"].slider-matt::-webkit-slider-thumb {
       -webkit-appearance: none; appearance: none;
       width: 22px; height: 22px; border-radius: 50%;
-      background: #38bdf8; cursor: pointer; border: 2px solid #0b0e14;
+      background: #38bdf8; cursor: pointer; border: 2px solid #0b0f19;
       box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
     }
     input[type="range"].slider-stacie::-webkit-slider-thumb {
       -webkit-appearance: none; appearance: none;
       width: 22px; height: 22px; border-radius: 50%;
-      background: #fb7185; cursor: pointer; border: 2px solid #0b0e14;
+      background: #fb7185; cursor: pointer; border: 2px solid #0b0f19;
       box-shadow: 0 0 10px rgba(251, 113, 133, 0.5);
     }
-    input[type="range"] {
-      -webkit-appearance: none; appearance: none;
-      height: 6px; border-radius: 999px; background: #232a3a; outline: none;
-    }
 
-    /* Modal slide-up animation */
     @keyframes slideUp {
-      from { transform: translateY(24px); opacity: 0; }
+      from { transform: translateY(20px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
     .animate-slide-up { animation: slideUp 0.22s ease-out forwards; }
 
-    /* iOS Safe Area Padding */
+    @keyframes slotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.03); opacity: 0.85; }
+    }
+    .animate-slot { animation: slotPulse 0.18s ease-in-out infinite; }
+
     .pt-safe { padding-top: env(safe-area-inset-top); }
     .pb-safe { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
   </style>
 </head>
-<body class="min-h-screen bg-obsidian text-slate-100 antialiased selection:bg-matt/30 selection:text-white">
+<body class="min-h-screen bg-cinema text-slate-100 antialiased selection:bg-matt/30 selection:text-white">
 
   <!-- ==================== TOP HEADER ==================== -->
-  <header class="sticky top-0 z-30 bg-obsidian/90 backdrop-blur-md border-b border-borderline pt-safe">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+  <header class="sticky top-0 z-30 bg-cinema/90 backdrop-blur-md border-b border-borderline pt-safe">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-4 h-16 flex items-center justify-between gap-2">
       <!-- Brand & Sync Status -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-matt/25 via-stacie/20 to-imdb/25 border border-borderline flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5 text-imdb" fill="currentColor" viewBox="0 0 24 24">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-matt/25 via-stacie/20 to-gold/25 border border-borderline flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 24 24">
             <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/>
           </svg>
         </div>
         <div class="truncate">
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">
+          <h1 class="text-sm sm:text-lg font-extrabold tracking-tight leading-tight truncate">
             <span class="text-matt">Matt</span> <span class="text-slate-400 font-semibold">&amp;</span> <span class="text-stacie">Stacie</span>
           </h1>
           <div class="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium">
@@ -109,19 +112,40 @@
       </div>
 
       <!-- Desktop Nav Pills -->
-      <nav class="hidden md:flex items-center bg-slatecard border border-borderline rounded-xl p-1 gap-1">
-        <button onclick="switchTab('watched')" data-tab-btn="watched" class="nav-pill px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">Watched</button>
-        <button onclick="switchTab('watchlist')" data-tab-btn="watchlist" class="nav-pill px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">Watchlist</button>
-        <button onclick="switchTab('stats')" data-tab-btn="stats" class="nav-pill px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">Stats</button>
+      <nav class="hidden md:flex items-center bg-surface border border-borderline rounded-xl p-1 gap-1">
+        <button onclick="switchTab('watched')" data-tab-btn="watched" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">Watched</button>
+        <button onclick="switchTab('watchlist')" data-tab-btn="watchlist" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">Watchlist</button>
+        <button onclick="switchTab('oscars')" data-tab-btn="oscars" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5">
+          <span>Oscars</span>
+        </button>
+        <button onclick="switchTab('stats')" data-tab-btn="stats" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">Stats</button>
       </nav>
 
       <!-- Header Actions -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button onclick="openAddModal()" class="flex items-center gap-1.5 bg-gradient-to-r from-sky-500 to-rose-500 hover:from-sky-400 hover:to-rose-400 text-white font-semibold text-sm px-3.5 py-2 rounded-xl shadow-lg shadow-sky-500/10 active:scale-95 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
-          <span>Add Movie</span>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Prominent Pick for Us Button -->
+        <button onclick="openSpinnerModal()" title="Pick for Us" class="flex items-center gap-1.5 bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold font-bold text-xs sm:text-sm px-2.5 sm:px-3.5 py-2 rounded-xl active:scale-95 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/>
+            <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/>
+            <circle cx="12" cy="12" r="1.2" fill="currentColor"/>
+            <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/>
+            <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/>
+          </svg>
+          <span class="hidden sm:inline">Pick for Us</span>
+          <span class="sm:hidden">Pick</span>
         </button>
-        <button onclick="openSettingsModal()" aria-label="Settings" class="p-2.5 rounded-xl bg-slatecard hover:bg-slatehover border border-borderline text-slate-300 hover:text-white active:scale-95 transition">
+
+        <!-- Add Movie Button -->
+        <button onclick="openAddModal()" class="flex items-center gap-1 bg-gradient-to-r from-sky-500 to-rose-500 hover:from-sky-400 hover:to-rose-400 text-white font-semibold text-xs sm:text-sm px-3 sm:px-3.5 py-2 rounded-xl shadow-lg shadow-sky-500/10 active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+          <span class="hidden sm:inline">Add Movie</span>
+          <span class="sm:hidden">Add</span>
+        </button>
+
+        <!-- Settings Gear -->
+        <button onclick="openSettingsModal()" aria-label="Settings" class="p-2 sm:p-2.5 rounded-xl bg-surface hover:bg-surfacehover border border-borderline text-slate-300 hover:text-white active:scale-95 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -136,23 +160,22 @@
 
     <!-- ===== TAB 1: WATCHED ===== -->
     <section id="tab-watched" class="space-y-4">
-      <!-- Search & Sort -->
       <div class="flex flex-col sm:flex-row gap-3">
         <div class="relative flex-1">
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
           </svg>
           <input id="searchInput" type="text" placeholder="Search title, genre, or notes..."
-            class="w-full bg-slatecard border border-borderline focus:border-matt/60 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition" />
+            class="w-full bg-surface border border-borderline focus:border-matt/60 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition" />
         </div>
         <select id="sortSelect"
-          class="bg-slatecard border border-borderline focus:border-matt/60 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 outline-none cursor-pointer">
-          <option value="recent">Sort: Newest</option>
+          class="bg-surface border border-borderline focus:border-matt/60 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 outline-none cursor-pointer">
+          <option value="recent">Sort: Newest Watched</option>
           <option value="combined">Sort: Highest Avg</option>
-          <option value="matt">Sort: Matt's Top</option>
-          <option value="stacie">Sort: Stacie's Top</option>
-          <option value="imdb">Sort: IMDb Top</option>
+          <option value="matt">Sort: Matt's Highest</option>
+          <option value="stacie">Sort: Stacie's Highest</option>
           <option value="disagreement">Sort: Biggest Gap</option>
+          <option value="imdb">Sort: IMDb Highest</option>
         </select>
       </div>
 
@@ -162,79 +185,155 @@
         <button onclick="setFilter('needs')" data-filter="needs" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition">Needs Rating</button>
         <button onclick="setFilter('disagreement')" data-filter="disagreement" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition">Disagreements</button>
         <button onclick="setFilter('nineplus')" data-filter="nineplus" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition">9+ Club</button>
+        <button onclick="setFilter('mattPick')" data-filter="mattPick" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition">Matt's Picks</button>
+        <button onclick="setFilter('staciePick')" data-filter="staciePick" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition">Stacie's Picks</button>
       </div>
 
       <!-- Watched Grid -->
       <div id="watchedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
       <!-- Empty State -->
-      <div id="watchedEmpty" class="hidden text-center py-16 px-4 bg-slatecard/50 border border-dashed border-borderline rounded-2xl">
-        <p class="text-slate-300 font-semibold text-base">No watched movies yet</p>
-        <p class="text-slate-500 text-sm mt-1">Tap "+ Add Movie" above to log your first movie and compare ratings.</p>
+      <div id="watchedEmpty" class="hidden text-center py-16 px-4 bg-surface/50 border border-dashed border-borderline rounded-2xl">
+        <p class="text-slate-300 font-semibold text-base">No watched movies match</p>
+        <p class="text-slate-500 text-sm mt-1">Tap "+ Add Movie" above or clear your filters to see your list.</p>
       </div>
     </section>
 
     <!-- ===== TAB 2: WATCHLIST ===== -->
     <section id="tab-watchlist" class="hidden space-y-4">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-xl font-bold text-white">Want to Watch</h2>
           <p class="text-xs text-slate-400 mt-0.5">Queue up movies for your next movie night</p>
         </div>
-        <button onclick="openAddModal('watchlist')" class="text-xs font-semibold px-3 py-2 rounded-xl bg-slatecard hover:bg-slatehover border border-borderline text-matt transition">
-          + Add to Watchlist
-        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="openSpinnerModal('watchlist')" class="text-xs font-bold px-3 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold transition">
+            Spin Watchlist
+          </button>
+          <button onclick="openAddModal('watchlist')" class="text-xs font-semibold px-3 py-2 rounded-xl bg-surface hover:bg-surfacehover border border-borderline text-matt transition">
+            + Add
+          </button>
+        </div>
       </div>
 
       <div id="watchlistGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-      <div id="watchlistEmpty" class="hidden text-center py-16 px-4 bg-slatecard/50 border border-dashed border-borderline rounded-2xl">
+      <div id="watchlistEmpty" class="hidden text-center py-16 px-4 bg-surface/50 border border-dashed border-borderline rounded-2xl">
         <p class="text-slate-300 font-semibold text-base">Your watchlist is empty</p>
-        <p class="text-slate-500 text-sm mt-1">Save upcoming movies here and rate them once you watch.</p>
+        <p class="text-slate-500 text-sm mt-1">Save upcoming movies here or use "Pick for Us" to discover something new.</p>
       </div>
     </section>
 
-    <!-- ===== TAB 3: STATS DASHBOARD ===== -->
+    <!-- ===== TAB 3: OSCARS CHECKLIST ===== -->
+    <section id="tab-oscars" class="hidden space-y-5">
+      <!-- Header & Year Selector -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <span class="text-gold">🏆</span> Academy Awards Checklist
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Track Best Picture &amp; all 4 Acting categories</p>
+        </div>
+        <select id="oscarYearSelect" onchange="renderOscars()"
+          class="bg-surface border border-gold/40 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm font-bold text-gold outline-none cursor-pointer">
+          <option value="2027">2027 (99th Oscars — Jan 21, 2027)</option>
+          <option value="2026" selected>2026 (98th Oscars)</option>
+          <option value="2025">2025 (97th Oscars)</option>
+          <option value="2024">2024 (96th Oscars)</option>
+          <option value="2023">2023 (95th Oscars)</option>
+          <option value="2022">2022 (94th Oscars)</option>
+        </select>
+      </div>
+
+      <!-- Progress Card -->
+      <div id="oscarProgressCard" class="bg-surface border border-gold/30 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-gold" id="oscarCeremonyTitle">98th Academy Awards</p>
+            <p class="text-lg sm:text-xl font-extrabold text-white mt-0.5" id="oscarProgressText">0 of 0 unique films watched</p>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-cinema border border-borderline px-3 py-2 rounded-xl">
+            <input id="oscarUnseenToggle" type="checkbox" onchange="renderOscars()" class="rounded accent-gold w-4 h-4" />
+            <span class="text-xs font-semibold text-slate-200">Still Need to See</span>
+          </label>
+        </div>
+        <div class="h-3 bg-cinema rounded-full overflow-hidden border border-borderline">
+          <div id="oscarProgressBar" class="h-full bg-gradient-to-r from-amber-500 via-gold to-yellow-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 2027 Countdown / Custom Ballot Card -->
+      <div id="oscar2027Banner" class="hidden bg-surface border border-gold/30 rounded-2xl p-5 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center mx-auto text-2xl">🏆</div>
+        <div>
+          <h3 class="text-base font-bold text-white">99th Academy Awards Nominations</h3>
+          <p id="oscar2027Countdown" class="text-xs text-gold font-semibold mt-1"></p>
+          <p class="text-xs text-slate-400 mt-1 max-w-md mx-auto">Nominations are announced January 21, 2027 (ceremony March 14, 2027). Paste the official ballot below once announced to start checking off films!</p>
+        </div>
+        <button onclick="openBallotModal()" class="px-4 py-2.5 rounded-xl bg-gold hover:bg-yellow-400 text-cinema font-bold text-xs transition">
+          Paste / Edit 2027 Ballot
+        </button>
+      </div>
+
+      <!-- Categories Container -->
+      <div id="oscarCategories" class="space-y-5"></div>
+    </section>
+
+    <!-- ===== TAB 4: STATS DASHBOARD ===== -->
     <section id="tab-stats" class="hidden space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl font-bold text-white">Tougher Critic Dashboard</h2>
           <p class="text-xs text-slate-400 mt-0.5">Head-to-head stats for Matt, Stacie &amp; IMDb</p>
         </div>
-        <div id="tougherCriticBadge" class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-borderline bg-slatecard text-slate-300">
-          Rate movies to compare
+        <div class="flex items-center gap-2">
+          <!-- Year-in-Review Filter -->
+          <select id="statsYearSelect" onchange="renderStats()"
+            class="bg-surface border border-borderline focus:border-matt rounded-xl px-3 py-1.5 text-xs font-bold text-white outline-none cursor-pointer">
+            <option value="all">All Time</option>
+          </select>
+          <div id="tougherCriticBadge" class="px-3 py-1.5 rounded-full text-xs font-bold border border-borderline bg-surface text-slate-300">
+            Rate movies to compare
+          </div>
         </div>
       </div>
 
       <!-- Summary Strip -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-slatecard border border-borderline rounded-2xl p-4">
-          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Total Watched</p>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div class="bg-surface border border-borderline rounded-2xl p-4">
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Watched</p>
           <p id="statTotal" class="text-2xl font-extrabold text-white mt-1">0</p>
         </div>
-        <div class="bg-slatecard border border-matt/30 rounded-2xl p-4">
+        <div class="bg-surface border border-matt/30 rounded-2xl p-4">
           <p class="text-[11px] uppercase tracking-wider text-matt font-semibold">Matt's Avg</p>
           <p id="statMattAvg" class="text-2xl font-extrabold text-matt mt-1">—</p>
         </div>
-        <div class="bg-slatecard border border-stacie/30 rounded-2xl p-4">
+        <div class="bg-surface border border-stacie/30 rounded-2xl p-4">
           <p class="text-[11px] uppercase tracking-wider text-stacie font-semibold">Stacie's Avg</p>
           <p id="statStacieAvg" class="text-2xl font-extrabold text-stacie mt-1">—</p>
         </div>
-        <div class="bg-slatecard border border-imdb/30 rounded-2xl p-4">
-          <p class="text-[11px] uppercase tracking-wider text-imdb font-semibold">IMDb Avg</p>
-          <p id="statImdbAvg" class="text-2xl font-extrabold text-imdb mt-1">—</p>
+        <div class="bg-surface border border-gold/30 rounded-2xl p-4">
+          <p class="text-[11px] uppercase tracking-wider text-gold font-semibold">IMDb Avg</p>
+          <p id="statImdbAvg" class="text-2xl font-extrabold text-gold mt-1">—</p>
+        </div>
+        <div class="col-span-2 sm:col-span-1 bg-surface border border-emerald-500/30 rounded-2xl p-4">
+          <p class="text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">Taste Match</p>
+          <p id="statTasteMatch" class="text-2xl font-extrabold text-emerald-400 mt-1">—</p>
         </div>
       </div>
 
+      <!-- Pick Master Card -->
+      <div id="pickMasterCard" class="bg-surface border border-borderline rounded-2xl p-4 sm:p-5 space-y-3"></div>
+
       <!-- Highlight Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div id="cardDisagreement" class="bg-slatecard border border-borderline rounded-2xl p-4 flex flex-col justify-between"></div>
-        <div id="cardHotTake" class="bg-slatecard border border-borderline rounded-2xl p-4 flex flex-col justify-between"></div>
-        <div id="cardPerfectMatch" class="bg-slatecard border border-borderline rounded-2xl p-4 flex flex-col justify-between"></div>
+        <div id="cardDisagreement" class="bg-surface border border-borderline rounded-2xl p-4 flex flex-col justify-between"></div>
+        <div id="cardHotTake" class="bg-surface border border-borderline rounded-2xl p-4 flex flex-col justify-between"></div>
+        <div id="cardPerfectMatch" class="bg-surface border border-borderline rounded-2xl p-4 flex flex-col justify-between"></div>
       </div>
 
       <!-- Rating Distribution Chart -->
-      <div class="bg-slatecard border border-borderline rounded-2xl p-5">
+      <div class="bg-surface border border-borderline rounded-2xl p-5">
         <div class="flex items-center justify-between mb-4">
           <div>
             <h3 class="text-sm font-bold text-white">Rating Distribution</h3>
@@ -252,36 +351,185 @@
   </main>
 
   <!-- ==================== MOBILE STICKY BOTTOM NAV ==================== -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-obsidian/95 backdrop-blur-md border-t border-borderline pb-safe">
-    <div class="grid grid-cols-3 h-16">
-      <button onclick="switchTab('watched')" data-mobile-tab="watched" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold transition">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-cinema/95 backdrop-blur-md border-t border-borderline pb-safe">
+    <div class="grid grid-cols-4 h-16">
+      <button onclick="switchTab('watched')" data-mobile-tab="watched" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>
         <span>Watched</span>
       </button>
-      <button onclick="switchTab('watchlist')" data-mobile-tab="watchlist" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold transition">
+      <button onclick="switchTab('watchlist')" data-mobile-tab="watchlist" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
         <span>Watchlist</span>
       </button>
-      <button onclick="switchTab('stats')" data-mobile-tab="stats" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold transition">
+      <button onclick="switchTab('oscars')" data-mobile-tab="oscars" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V5H7v7zm-3-5h3m10 0h3a2 2 0 012 2v1a3 3 0 01-3 3h-2M4 7a2 2 0 00-2 2v1a3 3 0 003 3h2"/></svg>
+        <span>Oscars</span>
+      </button>
+      <button onclick="switchTab('stats')" data-mobile-tab="stats" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
         <span>Stats</span>
       </button>
     </div>
   </nav>
 
+  <!-- ==================== "PICK FOR US" SPINNER MODAL ==================== -->
+  <div id="spinnerModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="animate-slide-up bg-surface border border-borderline w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-2xl">
+      <div class="sticky top-0 z-10 bg-surface/95 backdrop-blur border-b border-borderline px-5 py-4 flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <span class="text-gold">🎲</span> Pick for Us
+        </h3>
+        <button onclick="closeSpinnerModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surfacehover transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- Mode Switcher -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 bg-cinema border border-borderline rounded-xl">
+          <button type="button" onclick="setSpinnerMode('watchlist')" id="spinModeWatchlist" class="py-2 rounded-lg text-xs font-bold transition">Spin Watchlist</button>
+          <button type="button" onclick="setSpinnerMode('discover')" id="spinModeDiscover" class="py-2 rounded-lg text-xs font-bold transition">Discover New</button>
+        </div>
+
+        <!-- Mode A: Watchlist Filters -->
+        <div id="spinWatchlistControls" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Max Runtime</label>
+              <select id="wlSpinRuntime" class="w-full bg-cinema border border-borderline rounded-xl px-3 py-2 text-xs text-white outline-none">
+                <option value="any">Any Runtime</option>
+                <option value="120">Under 2h (120m)</option>
+                <option value="105">Under 1h 45m</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Genre</label>
+              <select id="wlSpinGenre" class="w-full bg-cinema border border-borderline rounded-xl px-3 py-2 text-xs text-white outline-none">
+                <option value="any">Any Genre</option>
+              </select>
+            </div>
+          </div>
+          <button onclick="runWatchlistSpin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-gold hover:from-amber-400 hover:to-yellow-300 text-cinema font-extrabold text-sm shadow-lg transition active:scale-95">
+            Spin Our Watchlist
+          </button>
+        </div>
+
+        <!-- Mode B: Discover New Filters (TMDB) -->
+        <div id="spinDiscoverControls" class="hidden space-y-3">
+          <!-- No TMDB Key Prompt -->
+          <div id="noTmdbBanner" class="hidden bg-cinema border border-gold/30 rounded-2xl p-4 space-y-3">
+            <p class="text-sm font-bold text-gold">Unlock "Discover New" in 2 quick steps</p>
+            <ol class="text-xs text-slate-300 space-y-1.5 list-decimal list-inside">
+              <li>Grab a free v3 API key at <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener" class="text-matt underline">themoviedb.org/settings/api</a></li>
+              <li>Paste it into Portal Settings (synced to both phones automatically)</li>
+            </ol>
+            <button onclick="closeSpinnerModal(); openSettingsModal();" class="w-full py-2.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold/40 text-gold font-bold text-xs transition">
+              Open Settings
+            </button>
+          </div>
+
+          <div id="tmdbFiltersWrap" class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Release Year</label>
+                <select id="tmdbYear" class="w-full bg-cinema border border-borderline rounded-xl px-3 py-2 text-xs text-white outline-none">
+                  <option value="any">Any Year</option>
+                  <option value="2026">2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2020s">2020s (2020–2026)</option>
+                  <option value="2010s">2010s (2010–2019)</option>
+                  <option value="classic">Classic (Pre-2000)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Min Rating</label>
+                <select id="tmdbRating" class="w-full bg-cinema border border-borderline rounded-xl px-3 py-2 text-xs text-white outline-none">
+                  <option value="any">Any Rating</option>
+                  <option value="6.5">6.5+</option>
+                  <option value="7.0" selected>7.0+</option>
+                  <option value="7.5">7.5+</option>
+                  <option value="8.0">8.0+</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Genre</label>
+                <select id="tmdbGenre" class="w-full bg-cinema border border-borderline rounded-xl px-3 py-2 text-xs text-white outline-none">
+                  <option value="any">Any Genre</option>
+                  <option value="28">Action</option>
+                  <option value="12">Adventure</option>
+                  <option value="16">Animation</option>
+                  <option value="35">Comedy</option>
+                  <option value="80">Crime</option>
+                  <option value="99">Documentary</option>
+                  <option value="18">Drama</option>
+                  <option value="10751">Family</option>
+                  <option value="14">Fantasy</option>
+                  <option value="27">Horror</option>
+                  <option value="9648">Mystery</option>
+                  <option value="10749">Romance</option>
+                  <option value="878">Sci-Fi</option>
+                  <option value="53">Thriller</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Max Runtime</label>
+                <select id="tmdbRuntime" class="w-full bg-cinema border border-borderline rounded-xl px-3 py-2 text-xs text-white outline-none">
+                  <option value="any">Any Runtime</option>
+                  <option value="120">Under 2h (120m)</option>
+                  <option value="105">Under 1h 45m</option>
+                </select>
+              </div>
+            </div>
+            <button onclick="runDiscoverSpin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-rose-500 hover:from-sky-400 hover:to-rose-400 text-white font-extrabold text-sm shadow-lg transition active:scale-95">
+              Discover a Random Movie
+            </button>
+          </div>
+        </div>
+
+        <!-- Result Area -->
+        <div id="spinnerResult" class="hidden pt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2027 BALLOT EDITOR MODAL ==================== -->
+  <div id="ballotModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="animate-slide-up bg-surface border border-borderline w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-2xl">
+      <div class="px-5 py-4 border-b border-borderline flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Paste / Edit 2027 Oscars Ballot</h3>
+        <button onclick="closeBallotModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surfacehover">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3">
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Paste JSON or simple text grouped by category headers (e.g. <code class="text-gold">Best Picture</code>, <code class="text-gold">Best Actor</code>, etc.). Add <code class="text-gold">(W)</code> after any winner.
+        </p>
+        <textarea id="ballotInput" rows="12" placeholder="Best Picture&#10;Movie One&#10;Movie Two (W)&#10;&#10;Best Actor&#10;Actor Name - Movie One"
+          class="w-full bg-cinema border border-borderline focus:border-gold rounded-xl p-3 text-xs font-mono text-white outline-none"></textarea>
+        <div class="flex gap-2">
+          <button onclick="closeBallotModal()" class="flex-1 py-2.5 rounded-xl bg-cinema border border-borderline text-xs font-semibold text-slate-300">Cancel</button>
+          <button onclick="save2027Ballot()" class="flex-1 py-2.5 rounded-xl bg-gold hover:bg-yellow-400 text-cinema text-xs font-extrabold">Save Ballot</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MOVIE DETAIL MODAL ==================== -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="animate-slide-up bg-slatecard border border-borderline w-full sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-2xl">
+    <div class="animate-slide-up bg-surface border border-borderline w-full sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-2xl">
       <div id="detailContent" class="p-5 sm:p-6 space-y-5"></div>
     </div>
   </div>
 
   <!-- ==================== ADD / EDIT MOVIE MODAL ==================== -->
   <div id="formModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="animate-slide-up bg-slatecard border border-borderline w-full sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-2xl">
-      <div class="sticky top-0 z-10 bg-slatecard/95 backdrop-blur border-b border-borderline px-5 py-4 flex items-center justify-between">
+    <div class="animate-slide-up bg-surface border border-borderline w-full sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-2xl">
+      <div class="sticky top-0 z-10 bg-surface/95 backdrop-blur border-b border-borderline px-5 py-4 flex items-center justify-between">
         <h3 id="formModalTitle" class="text-lg font-bold text-white">Add Movie</h3>
-        <button onclick="closeFormModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slatehover transition">
+        <button onclick="closeFormModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surfacehover transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -290,26 +538,20 @@
         <!-- OMDb Live Search Box -->
         <div id="omdbSearchSection" class="space-y-2.5">
           <label class="text-xs font-bold uppercase tracking-wider text-slate-400">Quick Search (OMDb / IMDb)</label>
-
-          <!-- No API Key Banner -->
-          <div id="noKeyBanner" class="hidden bg-obsidian/80 border border-imdb/30 rounded-xl p-3.5 flex items-center justify-between gap-3">
+          <div id="noKeyBanner" class="hidden bg-cinema/80 border border-gold/30 rounded-xl p-3.5 flex items-center justify-between gap-3">
             <div class="text-xs text-slate-300 leading-relaxed">
-              <span class="font-bold text-imdb">Add your free OMDb API key</span> to auto-fill posters &amp; live IMDb ratings, or enter details manually below.
+              <span class="font-bold text-gold">Add your free OMDb API key</span> to auto-fill posters &amp; live IMDb ratings, or enter details manually below.
             </div>
-            <button type="button" onclick="closeFormModal(); openSettingsModal();" class="shrink-0 px-3 py-1.5 rounded-lg bg-imdb/20 hover:bg-imdb/30 text-imdb font-semibold text-xs transition">
+            <button type="button" onclick="closeFormModal(); openSettingsModal();" class="shrink-0 px-3 py-1.5 rounded-lg bg-gold/20 hover:bg-gold/30 text-gold font-semibold text-xs transition">
               Settings
             </button>
           </div>
-
-          <!-- Search Input -->
           <div id="omdbInputWrap" class="relative">
             <input id="omdbSearchInput" type="text" placeholder="Type a movie title to auto-fill..."
-              class="w-full bg-obsidian border border-borderline focus:border-imdb/60 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none" />
-            <div id="omdbSpinner" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 border-2 border-imdb border-t-transparent rounded-full animate-spin"></div>
+              class="w-full bg-cinema border border-borderline focus:border-gold/60 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none" />
+            <div id="omdbSpinner" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 border-2 border-gold border-t-transparent rounded-full animate-spin"></div>
           </div>
-
-          <!-- Search Results Dropdown -->
-          <div id="omdbResults" class="hidden max-h-60 overflow-y-auto bg-obsidian border border-borderline rounded-xl divide-y divide-borderline"></div>
+          <div id="omdbResults" class="hidden max-h-60 overflow-y-auto bg-cinema border border-borderline rounded-xl divide-y divide-borderline"></div>
         </div>
 
         <!-- Movie Form -->
@@ -318,9 +560,19 @@
           <input type="hidden" id="fieldImdbId" />
 
           <!-- Status Toggle -->
-          <div class="grid grid-cols-2 gap-2 p-1 bg-obsidian border border-borderline rounded-xl">
+          <div class="grid grid-cols-2 gap-2 p-1 bg-cinema border border-borderline rounded-xl">
             <button type="button" onclick="setFormStatus('watched')" id="statusBtnWatched" class="py-2 rounded-lg text-xs font-bold transition">Watched</button>
             <button type="button" onclick="setFormStatus('watchlist')" id="statusBtnWatchlist" class="py-2 rounded-lg text-xs font-bold transition">Want to Watch</button>
+          </div>
+
+          <!-- Who's Pick Toggle -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Who Picked It?</label>
+            <div class="grid grid-cols-3 gap-2 p-1 bg-cinema border border-borderline rounded-xl">
+              <button type="button" onclick="setPickedBy('Matt')" id="pickBtnMatt" class="py-2 rounded-lg text-xs font-bold transition">Matt's Pick</button>
+              <button type="button" onclick="setPickedBy('Stacie')" id="pickBtnStacie" class="py-2 rounded-lg text-xs font-bold transition">Stacie's Pick</button>
+              <button type="button" onclick="setPickedBy('Mutual')" id="pickBtnMutual" class="py-2 rounded-lg text-xs font-bold transition">Mutual</button>
+            </div>
           </div>
 
           <!-- Title & Year -->
@@ -328,40 +580,32 @@
             <div class="col-span-2">
               <label class="block text-xs font-semibold text-slate-400 mb-1">Movie Title *</label>
               <input id="fieldTitle" type="text" required placeholder="e.g. Inception"
-                class="w-full bg-obsidian border border-borderline focus:border-matt rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+                class="w-full bg-cinema border border-borderline focus:border-matt rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-400 mb-1">Year</label>
               <input id="fieldYear" type="text" placeholder="2010"
-                class="w-full bg-obsidian border border-borderline focus:border-matt rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+                class="w-full bg-cinema border border-borderline focus:border-matt rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
             </div>
           </div>
 
           <!-- IMDb Rating, Runtime, Watch Date -->
           <div class="grid grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-imdb mb-1">IMDb (1–10)</label>
+              <label class="block text-xs font-semibold text-gold mb-1">IMDb (1–10)</label>
               <input id="fieldImdbRating" type="number" step="0.1" min="1" max="10" placeholder="8.8"
-                class="w-full bg-obsidian border border-imdb/40 focus:border-imdb rounded-xl px-3 py-2.5 text-sm text-imdb font-bold outline-none" />
+                class="w-full bg-cinema border border-gold/40 focus:border-gold rounded-xl px-3 py-2.5 text-sm text-gold font-bold outline-none" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-400 mb-1">Runtime</label>
               <input id="fieldRuntime" type="text" placeholder="148 min"
-                class="w-full bg-obsidian border border-borderline focus:border-matt rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+                class="w-full bg-cinema border border-borderline focus:border-matt rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
             </div>
             <div id="watchDateWrap">
               <label class="block text-xs font-semibold text-slate-400 mb-1">Watch Date</label>
               <input id="fieldWatchDate" type="date"
-                class="w-full bg-obsidian border border-borderline focus:border-matt rounded-xl px-2.5 py-2.5 text-xs text-white outline-none" />
+                class="w-full bg-cinema border border-borderline focus:border-matt rounded-xl px-2.5 py-2.5 text-xs text-white outline-none" />
             </div>
-          </div>
-
-          <!-- One-tap Refresh IMDb button (shown when editing with imdbID + OMDb key) -->
-          <div id="formRefreshImdbWrap" class="hidden">
-            <button type="button" onclick="refreshImdbInForm()" class="w-full py-2 rounded-xl bg-imdb/15 hover:bg-imdb/25 border border-imdb/30 text-xs font-bold text-imdb transition flex items-center justify-center gap-1.5">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span>Refresh Live IMDb Rating</span>
-            </button>
           </div>
 
           <!-- Genre & Poster URL -->
@@ -369,12 +613,12 @@
             <div>
               <label class="block text-xs font-semibold text-slate-400 mb-1">Genres (comma separated)</label>
               <input id="fieldGenre" type="text" placeholder="Sci-Fi, Thriller"
-                class="w-full bg-obsidian border border-borderline focus:border-matt rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+                class="w-full bg-cinema border border-borderline focus:border-matt rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-400 mb-1">Poster Image URL</label>
               <input id="fieldPoster" type="url" placeholder="https://..."
-                class="w-full bg-obsidian border border-borderline focus:border-matt rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+                class="w-full bg-cinema border border-borderline focus:border-matt rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
             </div>
           </div>
 
@@ -382,49 +626,65 @@
           <div>
             <label class="block text-xs font-semibold text-slate-400 mb-1">Plot Snippet</label>
             <textarea id="fieldPlot" rows="2" placeholder="Short synopsis..."
-              class="w-full bg-obsidian border border-borderline focus:border-matt rounded-xl px-3.5 py-2 text-sm text-white outline-none resize-none"></textarea>
+              class="w-full bg-cinema border border-borderline focus:border-matt rounded-xl px-3.5 py-2 text-sm text-white outline-none resize-none"></textarea>
           </div>
 
           <!-- Ratings Section -->
           <div id="ratingsSection" class="space-y-4 pt-2 border-t border-borderline">
-            <!-- Matt's Rating -->
-            <div class="bg-obsidian/80 border border-matt/30 rounded-2xl p-4 space-y-3">
+            <!-- Matt's Rating Picker -->
+            <div class="bg-cinema/80 border border-matt/30 rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-sm font-bold text-matt">Matt's Rating</span>
-                <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer select-none">
-                  <input id="mattNotRated" type="checkbox" class="rounded accent-matt" onchange="toggleRatingInput('matt')" />
-                  <span>Not Rated Yet</span>
-                </label>
+                <span id="mattScoreDisplay" class="px-2.5 py-1 rounded-lg bg-matt/15 border border-matt/30 text-sm font-extrabold text-matt">Not Rated</span>
               </div>
-              <div id="mattInputGroup" class="flex items-center gap-3">
-                <input id="mattSlider" type="range" min="1" max="10" step="0.1" value="8.0" class="slider-matt flex-1"
-                  oninput="syncRating('matt', this.value)" />
-                <input id="mattNumber" type="number" min="1" max="10" step="0.1" value="8.0"
-                  class="w-16 text-center bg-slatecard border border-matt/50 rounded-xl py-1.5 text-sm font-extrabold text-matt outline-none"
-                  oninput="syncRating('matt', this.value)" />
+              <!-- 1-10 Grid (2 rows of 5) -->
+              <div id="mattNumberGrid" class="grid grid-cols-5 gap-2">
+                <button type="button" onclick="selectRatingBase('matt', 1)" data-num="1" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">1</button>
+                <button type="button" onclick="selectRatingBase('matt', 2)" data-num="2" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">2</button>
+                <button type="button" onclick="selectRatingBase('matt', 3)" data-num="3" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">3</button>
+                <button type="button" onclick="selectRatingBase('matt', 4)" data-num="4" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">4</button>
+                <button type="button" onclick="selectRatingBase('matt', 5)" data-num="5" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">5</button>
+                <button type="button" onclick="selectRatingBase('matt', 6)" data-num="6" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">6</button>
+                <button type="button" onclick="selectRatingBase('matt', 7)" data-num="7" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">7</button>
+                <button type="button" onclick="selectRatingBase('matt', 8)" data-num="8" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">8</button>
+                <button type="button" onclick="selectRatingBase('matt', 9)" data-num="9" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">9</button>
+                <button type="button" onclick="selectRatingBase('matt', 10)" data-num="10" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">10</button>
+              </div>
+              <!-- + .5 Toggle & Clear -->
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="mattHalfBtn" onclick="toggleRatingHalf('matt')" class="py-2 rounded-xl text-xs font-extrabold border transition active:scale-95">+ .5</button>
+                <button type="button" id="mattClearBtn" onclick="clearRating('matt')" class="py-2 rounded-xl text-xs font-semibold bg-surface hover:bg-surfacehover border border-borderline text-slate-400 hover:text-white transition active:scale-95">Clear</button>
               </div>
               <input id="fieldMattNote" type="text" placeholder="Matt's quick take..."
-                class="w-full bg-slatecard border border-borderline focus:border-matt/60 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
+                class="w-full bg-surface border border-borderline focus:border-matt/60 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
             </div>
 
-            <!-- Stacie's Rating -->
-            <div class="bg-obsidian/80 border border-stacie/30 rounded-2xl p-4 space-y-3">
+            <!-- Stacie's Rating Picker -->
+            <div class="bg-cinema/80 border border-stacie/30 rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-sm font-bold text-stacie">Stacie's Rating</span>
-                <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer select-none">
-                  <input id="stacieNotRated" type="checkbox" class="rounded accent-stacie" onchange="toggleRatingInput('stacie')" />
-                  <span>Not Rated Yet</span>
-                </label>
+                <span id="stacieScoreDisplay" class="px-2.5 py-1 rounded-lg bg-stacie/15 border border-stacie/30 text-sm font-extrabold text-stacie">Not Rated</span>
               </div>
-              <div id="stacieInputGroup" class="flex items-center gap-3">
-                <input id="stacieSlider" type="range" min="1" max="10" step="0.1" value="8.0" class="slider-stacie flex-1"
-                  oninput="syncRating('stacie', this.value)" />
-                <input id="stacieNumber" type="number" min="1" max="10" step="0.1" value="8.0"
-                  class="w-16 text-center bg-slatecard border border-stacie/50 rounded-xl py-1.5 text-sm font-extrabold text-stacie outline-none"
-                  oninput="syncRating('stacie', this.value)" />
+              <!-- 1-10 Grid (2 rows of 5) -->
+              <div id="stacieNumberGrid" class="grid grid-cols-5 gap-2">
+                <button type="button" onclick="selectRatingBase('stacie', 1)" data-num="1" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">1</button>
+                <button type="button" onclick="selectRatingBase('stacie', 2)" data-num="2" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">2</button>
+                <button type="button" onclick="selectRatingBase('stacie', 3)" data-num="3" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">3</button>
+                <button type="button" onclick="selectRatingBase('stacie', 4)" data-num="4" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">4</button>
+                <button type="button" onclick="selectRatingBase('stacie', 5)" data-num="5" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">5</button>
+                <button type="button" onclick="selectRatingBase('stacie', 6)" data-num="6" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">6</button>
+                <button type="button" onclick="selectRatingBase('stacie', 7)" data-num="7" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">7</button>
+                <button type="button" onclick="selectRatingBase('stacie', 8)" data-num="8" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">8</button>
+                <button type="button" onclick="selectRatingBase('stacie', 9)" data-num="9" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">9</button>
+                <button type="button" onclick="selectRatingBase('stacie', 10)" data-num="10" class="py-2.5 rounded-xl text-sm font-bold border transition active:scale-95">10</button>
+              </div>
+              <!-- + .5 Toggle & Clear -->
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="stacieHalfBtn" onclick="toggleRatingHalf('stacie')" class="py-2 rounded-xl text-xs font-extrabold border transition active:scale-95">+ .5</button>
+                <button type="button" id="stacieClearBtn" onclick="clearRating('stacie')" class="py-2 rounded-xl text-xs font-semibold bg-surface hover:bg-surfacehover border border-borderline text-slate-400 hover:text-white transition active:scale-95">Clear</button>
               </div>
               <input id="fieldStacieNote" type="text" placeholder="Stacie's quick take..."
-                class="w-full bg-slatecard border border-borderline focus:border-stacie/60 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
+                class="w-full bg-surface border border-borderline focus:border-stacie/60 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
             </div>
           </div>
 
@@ -433,7 +693,7 @@
             <button type="button" id="formDeleteBtn" onclick="confirmDeleteFromForm()" class="hidden py-3 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-sm font-bold text-rose-400 transition">
               Delete
             </button>
-            <button type="button" onclick="closeFormModal()" class="flex-1 py-3 rounded-xl bg-obsidian hover:bg-slatehover border border-borderline text-sm font-semibold text-slate-300 transition">
+            <button type="button" onclick="closeFormModal()" class="flex-1 py-3 rounded-xl bg-cinema hover:bg-surfacehover border border-borderline text-sm font-semibold text-slate-300 transition">
               Cancel
             </button>
             <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-rose-500 hover:from-sky-400 hover:to-rose-400 text-sm font-bold text-white shadow-lg transition">
@@ -447,10 +707,10 @@
 
   <!-- ==================== SETTINGS MODAL ==================== -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="animate-slide-up bg-slatecard border border-borderline w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
+    <div class="animate-slide-up bg-surface border border-borderline w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-2xl">
       <div class="px-5 py-4 border-b border-borderline flex items-center justify-between">
         <h3 class="text-lg font-bold text-white">Portal Settings</h3>
-        <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slatehover transition">
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surfacehover transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -458,21 +718,34 @@
       <div class="p-5 space-y-5">
         <!-- OMDb API Key -->
         <div class="space-y-2">
-          <label class="block text-xs font-bold uppercase tracking-wider text-imdb">OMDb API Key (Synced to Both Phones)</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gold">OMDb API Key (IMDb &amp; Posters)</label>
           <p class="text-xs text-slate-400 leading-relaxed">
-            Get a free key (1,000 lookups/day) at <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener" class="text-matt underline">omdbapi.com/apikey.aspx</a>. Once saved here, both your phone and Stacie's phone use it automatically.
+            Free key (1,000/day) at <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener" class="text-matt underline">omdbapi.com/apikey.aspx</a>. Synced to both phones.
           </p>
           <div class="flex gap-2">
             <input id="settingsOmdbKey" type="text" placeholder="Enter OMDb API key..."
-              class="flex-1 bg-obsidian border border-borderline focus:border-imdb rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
-            <button type="button" onclick="testOmdbKey()" class="px-3.5 py-2.5 rounded-xl bg-obsidian hover:bg-slatehover border border-borderline text-xs font-semibold text-imdb transition">
-              Test
+              class="flex-1 bg-cinema border border-borderline focus:border-gold rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+            <button type="button" onclick="saveApiKeys()" class="px-4 py-2.5 rounded-xl bg-gold hover:bg-yellow-400 text-cinema font-bold text-xs transition">
+              Save
             </button>
           </div>
-          <p id="omdbTestStatus" class="text-xs hidden"></p>
-          <button type="button" onclick="saveOmdbKey()" class="w-full py-2.5 rounded-xl bg-imdb hover:bg-yellow-400 text-obsidian font-bold text-sm transition">
-            Save API Key
-          </button>
+        </div>
+
+        <hr class="border-borderline" />
+
+        <!-- TMDB API Key -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-matt">TMDB API Key (Discover New Spinner)</label>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Free v3 API Key at <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener" class="text-matt underline">themoviedb.org/settings/api</a>. Unlocks filtering any movie by year, genre &amp; rating.
+          </p>
+          <div class="flex gap-2">
+            <input id="settingsTmdbKey" type="text" placeholder="Enter TMDB v3 API key..."
+              class="flex-1 bg-cinema border border-borderline focus:border-matt rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+            <button type="button" onclick="saveApiKeys()" class="px-4 py-2.5 rounded-xl bg-matt hover:bg-sky-400 text-cinema font-bold text-xs transition">
+              Save
+            </button>
+          </div>
         </div>
 
         <hr class="border-borderline" />
@@ -480,7 +753,7 @@
         <!-- Data Backup -->
         <div class="space-y-2.5">
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Data &amp; Backup</label>
-          <button type="button" onclick="exportCSV()" class="w-full py-2.5 rounded-xl bg-obsidian hover:bg-slatehover border border-borderline text-sm font-semibold text-slate-200 flex items-center justify-center gap-2 transition">
+          <button type="button" onclick="exportCSV()" class="w-full py-2.5 rounded-xl bg-cinema hover:bg-surfacehover border border-borderline text-sm font-semibold text-slate-200 flex items-center justify-center gap-2 transition">
             <svg class="w-4 h-4 text-matt" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             Export Backup (CSV)
           </button>
@@ -491,11 +764,11 @@
 
   <!-- ==================== CUSTOM CONFIRM MODAL ==================== -->
   <div id="confirmModal" class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="animate-slide-up bg-slatecard border border-borderline w-full max-w-sm rounded-2xl p-5 space-y-4 shadow-2xl">
+    <div class="animate-slide-up bg-surface border border-borderline w-full max-w-sm rounded-2xl p-5 space-y-4 shadow-2xl">
       <h4 id="confirmTitle" class="text-base font-bold text-white">Are you sure?</h4>
       <p id="confirmMessage" class="text-sm text-slate-400"></p>
       <div class="flex gap-2.5 pt-1">
-        <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-obsidian border border-borderline text-sm font-semibold text-slate-300 hover:bg-slatehover transition">Cancel</button>
+        <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-cinema border border-borderline text-sm font-semibold text-slate-300 hover:bg-surfacehover transition">Cancel</button>
         <button id="confirmActionBtn" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-sm font-bold text-white transition">Confirm</button>
       </div>
     </div>
@@ -503,15 +776,15 @@
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-all duration-300">
-    <div id="toastInner" class="px-4 py-2.5 rounded-xl bg-slatecard border border-borderline shadow-xl text-sm font-semibold text-white flex items-center gap-2"></div>
+    <div id="toastInner" class="px-4 py-2.5 rounded-xl bg-surface border border-borderline shadow-xl text-sm font-semibold text-white flex items-center gap-2"></div>
   </div>
 
-  <!-- ==================== APPLICATION SCRIPT (FIREBASE v10.12.2) ==================== -->
+  <!-- ==================== APPLICATION SCRIPT (FIREBASE v11.6.1) ==================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
       getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // ==================== FIREBASE CONFIGURATION ====================
     const firebaseConfig = {
@@ -525,56 +798,290 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-
-    // Firestore References
     const moviesColRef = collection(db, 'movies');
     const settingsDocRef = doc(db, 'settings', 'config');
 
+    // ==================== OSCARS DATASET (2022–2026) ====================
+    const OSCARS_DATA = {
+      '2026': {
+        ceremony: '98th Academy Awards (2026)',
+        categories: {
+          'Best Picture': [
+            { movie: 'One Battle After Another', winner: true },
+            { movie: 'Bugonia' },
+            { movie: 'F1' },
+            { movie: 'Frankenstein' },
+            { movie: 'Hamnet' },
+            { movie: 'Marty Supreme' },
+            { movie: 'The Secret Agent' },
+            { movie: 'Sentimental Value' },
+            { movie: 'Sinners' },
+            { movie: 'Train Dreams' }
+          ],
+          'Best Actor': [
+            { person: 'Michael B. Jordan', movie: 'Sinners', winner: true },
+            { person: 'Timothée Chalamet', movie: 'Marty Supreme' },
+            { person: 'Leonardo DiCaprio', movie: 'One Battle After Another' },
+            { person: 'Ethan Hawke', movie: 'Blue Moon' },
+            { person: 'Wagner Moura', movie: 'The Secret Agent' }
+          ],
+          'Best Actress': [
+            { person: 'Jessie Buckley', movie: 'Hamnet', winner: true },
+            { person: 'Rose Byrne', movie: "If I Had Legs I'd Kick You" },
+            { person: 'Kate Hudson', movie: 'Song Sung Blue' },
+            { person: 'Renate Reinsve', movie: 'Sentimental Value' },
+            { person: 'Emma Stone', movie: 'Bugonia' }
+          ],
+          'Best Supporting Actor': [
+            { person: 'Sean Penn', movie: 'One Battle After Another', winner: true },
+            { person: 'Benicio del Toro', movie: 'One Battle After Another' },
+            { person: 'Jacob Elordi', movie: 'Frankenstein' },
+            { person: 'Delroy Lindo', movie: 'Sinners' },
+            { person: 'Stellan Skarsgård', movie: 'Sentimental Value' }
+          ],
+          'Best Supporting Actress': [
+            { person: 'Amy Madigan', movie: 'Weapons', winner: true },
+            { person: 'Elle Fanning', movie: 'Sentimental Value' },
+            { person: 'Inga Ibsdotter Lilleaas', movie: 'Sentimental Value' },
+            { person: 'Wunmi Mosaku', movie: 'Sinners' },
+            { person: 'Teyana Taylor', movie: 'One Battle After Another' }
+          ]
+        }
+      },
+      '2025': {
+        ceremony: '97th Academy Awards (2025)',
+        categories: {
+          'Best Picture': [
+            { movie: 'Anora', winner: true },
+            { movie: 'The Brutalist' },
+            { movie: 'A Complete Unknown' },
+            { movie: 'Conclave' },
+            { movie: 'Dune: Part Two' },
+            { movie: 'Emilia Pérez' },
+            { movie: "I'm Still Here" },
+            { movie: 'Nickel Boys' },
+            { movie: 'The Substance' },
+            { movie: 'Wicked' }
+          ],
+          'Best Actor': [
+            { person: 'Adrien Brody', movie: 'The Brutalist', winner: true },
+            { person: 'Timothée Chalamet', movie: 'A Complete Unknown' },
+            { person: 'Colman Domingo', movie: 'Sing Sing' },
+            { person: 'Ralph Fiennes', movie: 'Conclave' },
+            { person: 'Sebastian Stan', movie: 'The Apprentice' }
+          ],
+          'Best Actress': [
+            { person: 'Mikey Madison', movie: 'Anora', winner: true },
+            { person: 'Cynthia Erivo', movie: 'Wicked' },
+            { person: 'Karla Sofía Gascón', movie: 'Emilia Pérez' },
+            { person: 'Demi Moore', movie: 'The Substance' },
+            { person: 'Fernanda Torres', movie: "I'm Still Here" }
+          ],
+          'Best Supporting Actor': [
+            { person: 'Kieran Culkin', movie: 'A Real Pain', winner: true },
+            { person: 'Yura Borisov', movie: 'Anora' },
+            { person: 'Edward Norton', movie: 'A Complete Unknown' },
+            { person: 'Guy Pearce', movie: 'The Brutalist' },
+            { person: 'Jeremy Strong', movie: 'The Apprentice' }
+          ],
+          'Best Supporting Actress': [
+            { person: 'Zoe Saldaña', movie: 'Emilia Pérez', winner: true },
+            { person: 'Monica Barbaro', movie: 'A Complete Unknown' },
+            { person: 'Ariana Grande', movie: 'Wicked' },
+            { person: 'Felicity Jones', movie: 'The Brutalist' },
+            { person: 'Isabella Rossellini', movie: 'Conclave' }
+          ]
+        }
+      },
+      '2024': {
+        ceremony: '96th Academy Awards (2024)',
+        categories: {
+          'Best Picture': [
+            { movie: 'Oppenheimer', winner: true },
+            { movie: 'American Fiction' },
+            { movie: 'Anatomy of a Fall' },
+            { movie: 'Barbie' },
+            { movie: 'The Holdovers' },
+            { movie: 'Killers of the Flower Moon' },
+            { movie: 'Maestro' },
+            { movie: 'Past Lives' },
+            { movie: 'Poor Things' },
+            { movie: 'The Zone of Interest' }
+          ],
+          'Best Actor': [
+            { person: 'Cillian Murphy', movie: 'Oppenheimer', winner: true },
+            { person: 'Bradley Cooper', movie: 'Maestro' },
+            { person: 'Colman Domingo', movie: 'Rustin' },
+            { person: 'Paul Giamatti', movie: 'The Holdovers' },
+            { person: 'Jeffrey Wright', movie: 'American Fiction' }
+          ],
+          'Best Actress': [
+            { person: 'Emma Stone', movie: 'Poor Things', winner: true },
+            { person: 'Annette Bening', movie: 'Nyad' },
+            { person: 'Lily Gladstone', movie: 'Killers of the Flower Moon' },
+            { person: 'Sandra Hüller', movie: 'Anatomy of a Fall' },
+            { person: 'Carey Mulligan', movie: 'Maestro' }
+          ],
+          'Best Supporting Actor': [
+            { person: 'Robert Downey Jr.', movie: 'Oppenheimer', winner: true },
+            { person: 'Sterling K. Brown', movie: 'American Fiction' },
+            { person: 'Robert De Niro', movie: 'Killers of the Flower Moon' },
+            { person: 'Ryan Gosling', movie: 'Barbie' },
+            { person: 'Mark Ruffalo', movie: 'Poor Things' }
+          ],
+          'Best Supporting Actress': [
+            { person: "Da'Vine Joy Randolph", movie: 'The Holdovers', winner: true },
+            { person: 'Emily Blunt', movie: 'Oppenheimer' },
+            { person: 'Danielle Brooks', movie: 'The Color Purple' },
+            { person: 'America Ferrera', movie: 'Barbie' },
+            { person: 'Jodie Foster', movie: 'Nyad' }
+          ]
+        }
+      },
+      '2023': {
+        ceremony: '95th Academy Awards (2023)',
+        categories: {
+          'Best Picture': [
+            { movie: 'Everything Everywhere All at Once', winner: true },
+            { movie: 'All Quiet on the Western Front' },
+            { movie: 'Avatar: The Way of Water' },
+            { movie: 'The Banshees of Inisherin' },
+            { movie: 'Elvis' },
+            { movie: 'The Fabelmans' },
+            { movie: 'Tár' },
+            { movie: 'Top Gun: Maverick' },
+            { movie: 'Triangle of Sadness' },
+            { movie: 'Women Talking' }
+          ],
+          'Best Actor': [
+            { person: 'Brendan Fraser', movie: 'The Whale', winner: true },
+            { person: 'Austin Butler', movie: 'Elvis' },
+            { person: 'Colin Farrell', movie: 'The Banshees of Inisherin' },
+            { person: 'Paul Mescal', movie: 'Aftersun' },
+            { person: 'Bill Nighy', movie: 'Living' }
+          ],
+          'Best Actress': [
+            { person: 'Michelle Yeoh', movie: 'Everything Everywhere All at Once', winner: true },
+            { person: 'Cate Blanchett', movie: 'Tár' },
+            { person: 'Ana de Armas', movie: 'Blonde' },
+            { person: 'Andrea Riseborough', movie: 'To Leslie' },
+            { person: 'Michelle Williams', movie: 'The Fabelmans' }
+          ],
+          'Best Supporting Actor': [
+            { person: 'Ke Huy Quan', movie: 'Everything Everywhere All at Once', winner: true },
+            { person: 'Brendan Gleeson', movie: 'The Banshees of Inisherin' },
+            { person: 'Brian Tyree Henry', movie: 'Causeway' },
+            { person: 'Judd Hirsch', movie: 'The Fabelmans' },
+            { person: 'Barry Keoghan', movie: 'The Banshees of Inisherin' }
+          ],
+          'Best Supporting Actress': [
+            { person: 'Jamie Lee Curtis', movie: 'Everything Everywhere All at Once', winner: true },
+            { person: 'Angela Bassett', movie: 'Black Panther: Wakanda Forever' },
+            { person: 'Hong Chau', movie: 'The Whale' },
+            { person: 'Kerry Condon', movie: 'The Banshees of Inisherin' },
+            { person: 'Stephanie Hsu', movie: 'Everything Everywhere All at Once' }
+          ]
+        }
+      },
+      '2022': {
+        ceremony: '94th Academy Awards (2022)',
+        categories: {
+          'Best Picture': [
+            { movie: 'CODA', winner: true },
+            { movie: 'Belfast' },
+            { movie: "Don't Look Up" },
+            { movie: 'Drive My Car' },
+            { movie: 'Dune' },
+            { movie: 'King Richard' },
+            { movie: 'Licorice Pizza' },
+            { movie: 'Nightmare Alley' },
+            { movie: 'The Power of the Dog' },
+            { movie: 'West Side Story' }
+          ],
+          'Best Actor': [
+            { person: 'Will Smith', movie: 'King Richard', winner: true },
+            { person: 'Javier Bardem', movie: 'Being the Ricardos' },
+            { person: 'Benedict Cumberbatch', movie: 'The Power of the Dog' },
+            { person: 'Andrew Garfield', movie: 'tick, tick... BOOM!' },
+            { person: 'Denzel Washington', movie: 'The Tragedy of Macbeth' }
+          ],
+          'Best Actress': [
+            { person: 'Jessica Chastain', movie: 'The Eyes of Tammy Faye', winner: true },
+            { person: 'Olivia Colman', movie: 'The Lost Daughter' },
+            { person: 'Penélope Cruz', movie: 'Parallel Mothers' },
+            { person: 'Nicole Kidman', movie: 'Being the Ricardos' },
+            { person: 'Kristen Stewart', movie: 'Spencer' }
+          ],
+          'Best Supporting Actor': [
+            { person: 'Troy Kotsur', movie: 'CODA', winner: true },
+            { person: 'Ciarán Hinds', movie: 'Belfast' },
+            { person: 'Jesse Plemons', movie: 'The Power of the Dog' },
+            { person: 'J.K. Simmons', movie: 'Being the Ricardos' },
+            { person: 'Kodi Smit-McPhee', movie: 'The Power of the Dog' }
+          ],
+          'Best Supporting Actress': [
+            { person: 'Ariana DeBose', movie: 'West Side Story', winner: true },
+            { person: 'Jessie Buckley', movie: 'The Lost Daughter' },
+            { person: 'Judi Dench', movie: 'Belfast' },
+            { person: 'Kirsten Dunst', movie: 'The Power of the Dog' },
+            { person: 'Aunjanue Ellis', movie: 'King Richard' }
+          ]
+        }
+      }
+    };
+
     // ==================== STATE ====================
     let movies = [];
-    let omdbApiKey = '';
+    let omdbKey = '';
+    let tmdbKey = '';
+    let customOscars2027 = null;
     let activeTab = 'watched';
     let activeFilter = 'all';
     let formStatus = 'watched';
+    let formPickedBy = 'Mutual';
+    let formRatings = {
+      matt: { base: null, half: false },
+      stacie: { base: null, half: false }
+    };
+    let spinnerMode = 'watchlist';
     let omdbDebounceTimer = null;
     let confirmCallback = null;
 
     // ==================== REAL-TIME SYNC ====================
     function startSync() {
-      // 1. Sync shared OMDb API key from settings/config
       onSnapshot(settingsDocRef, (snap) => {
         if (snap.exists()) {
-          omdbApiKey = snap.data().omdbApiKey || '';
-          const input = document.getElementById('settingsOmdbKey');
-          if (input && document.activeElement !== input) {
-            input.value = omdbApiKey;
-          }
-        }
-      }, (err) => {
-        console.error('Settings sync error:', err);
-        handleFirestoreError(err);
-      });
+          const data = snap.data();
+          omdbKey = data.omdbKey || data.omdbApiKey || '';
+          tmdbKey = data.tmdbKey || '';
+          customOscars2027 = data.customOscars2027 || null;
 
-      // 2. Sync movies collection in real time
+          const omdbIn = document.getElementById('settingsOmdbKey');
+          const tmdbIn = document.getElementById('settingsTmdbKey');
+          if (omdbIn && document.activeElement !== omdbIn) omdbIn.value = omdbKey;
+          if (tmdbIn && document.activeElement !== tmdbIn) tmdbIn.value = tmdbKey;
+
+          renderOscars();
+        }
+      }, (err) => handleFirestoreError(err));
+
       onSnapshot(moviesColRef, (snapshot) => {
         movies = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
         setSyncStatus('live', 'Synced');
+        populateStatsYearDropdown();
         renderAll();
       }, (err) => {
-        console.error('Movies sync error:', err);
         setSyncStatus('error', 'Sync Error');
         handleFirestoreError(err);
       });
     }
 
     function handleFirestoreError(err) {
+      console.error('Firestore error:', err);
       if (err && err.code === 'permission-denied') {
-        showToast('Firestore permission denied — check your Rules tab.', 'error');
-      } else if (!navigator.onLine) {
-        setSyncStatus('offline', 'Offline');
-        showToast('You appear to be offline.', 'error');
+        showToast('Firestore permission denied — check Rules tab.', 'error');
       } else {
-        showToast('Cloud sync error. Please refresh.', 'error');
+        showToast('Cloud sync error. Check connection.', 'error');
       }
     }
 
@@ -596,10 +1103,18 @@
     function escapeHtml(str) {
       if (!str) return '';
       return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function normalizeTitle(str) {
+      return (str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    function parseRuntimeMins(str) {
+      if (!str) return null;
+      const m = String(str).match(/(\d+)/);
+      return m ? parseInt(m[1], 10) : null;
     }
 
     function fallbackPosterSVG(title) {
@@ -615,11 +1130,9 @@
 
     function formatScore(val) {
       return (val !== null && val !== undefined && val !== '' && !isNaN(val))
-        ? Number(val).toFixed(1)
-        : '—';
+        ? Number(val).toFixed(1) : '—';
     }
 
-    // Agreement Tag Logic: <= 1.0 In Sync, 1.1–2.4 Split Decision, >= 2.5 Great Debate
     function getAgreementBadge(m) {
       const hasM = typeof m.mattRating === 'number';
       const hasS = typeof m.stacieRating === 'number';
@@ -630,6 +1143,12 @@
       if (diff <= 1.0) return { text: 'In Sync', cls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' };
       if (diff < 2.5) return { text: 'Split Decision', cls: 'bg-amber-500/15 text-amber-400 border-amber-500/30' };
       return { text: `Great Debate (${diff.toFixed(1)})`, cls: 'bg-rose-500/15 text-rose-400 border-rose-500/30' };
+    }
+
+    function getPickBadge(pickedBy) {
+      if (pickedBy === 'Matt') return `<span class="px-2 py-0.5 rounded-md bg-matt/15 text-matt border border-matt/30 text-[10px] font-bold">Matt's Pick</span>`;
+      if (pickedBy === 'Stacie') return `<span class="px-2 py-0.5 rounded-md bg-stacie/15 text-stacie border border-stacie/30 text-[10px] font-bold">Stacie's Pick</span>`;
+      return `<span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-borderline text-[10px] font-semibold">Mutual</span>`;
     }
 
     function showToast(msg, type = 'info') {
@@ -649,21 +1168,21 @@
     // ==================== NAVIGATION & FILTERS ====================
     window.switchTab = function(tab) {
       activeTab = tab;
-      ['watched', 'watchlist', 'stats'].forEach(t => {
+      ['watched', 'watchlist', 'oscars', 'stats'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
       });
 
       document.querySelectorAll('[data-tab-btn]').forEach(btn => {
         const isActive = btn.dataset.tabBtn === tab;
-        btn.className = 'nav-pill px-4 py-1.5 rounded-lg text-sm font-semibold transition-all ' + (
-          isActive ? 'bg-slatehover text-white shadow' : 'text-slate-400 hover:text-slate-200'
+        btn.className = 'nav-pill px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ' + (
+          isActive ? 'bg-surfacehover text-white shadow' : 'text-slate-400 hover:text-slate-200'
         );
       });
 
       document.querySelectorAll('[data-mobile-tab]').forEach(btn => {
         const isActive = btn.dataset.mobileTab === tab;
-        btn.className = 'mobile-nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold transition ' + (
-          isActive ? 'text-matt' : 'text-slate-500 hover:text-slate-300'
+        btn.className = 'mobile-nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition ' + (
+          isActive ? (tab === 'oscars' ? 'text-gold' : 'text-matt') : 'text-slate-500 hover:text-slate-300'
         );
       });
 
@@ -677,7 +1196,7 @@
         btn.className = 'filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ' + (
           isActive
             ? 'bg-matt/20 border-matt text-matt'
-            : 'bg-slatecard border-borderline text-slate-400 hover:text-slate-200'
+            : 'bg-surface border-borderline text-slate-400 hover:text-slate-200'
         );
       });
       renderWatched();
@@ -687,6 +1206,7 @@
     function renderAll() {
       renderWatched();
       renderWatchlist();
+      renderOscars();
       renderStats();
     }
 
@@ -713,6 +1233,10 @@
         list = list.filter(m => typeof m.mattRating === 'number' && typeof m.stacieRating === 'number' && Math.abs(m.mattRating - m.stacieRating) >= 2.5);
       } else if (activeFilter === 'nineplus') {
         list = list.filter(m => (m.mattRating >= 9) || (m.stacieRating >= 9));
+      } else if (activeFilter === 'mattPick') {
+        list = list.filter(m => m.pickedBy === 'Matt');
+      } else if (activeFilter === 'staciePick') {
+        list = list.filter(m => m.pickedBy === 'Stacie');
       }
 
       list.sort((a, b) => {
@@ -742,13 +1266,12 @@
       empty.classList.add('hidden');
       grid.innerHTML = list.map(m => {
         const badge = getAgreementBadge(m);
-        const genres = (m.genre || '').split(',').map(g => g.trim()).filter(Boolean).slice(0, 2);
         const posterSrc = m.poster && m.poster !== 'N/A' ? m.poster : fallbackPosterSVG(m.title);
 
         return `
-          <article onclick="openDetailModal('${m.id}')" class="group cursor-pointer bg-slatecard hover:bg-slatehover border border-borderline hover:border-slate-600 rounded-2xl p-3.5 transition-all flex gap-3.5 shadow-sm">
+          <article onclick="openDetailModal('${m.id}')" class="group cursor-pointer bg-surface hover:bg-surfacehover border border-borderline hover:border-slate-600 rounded-2xl p-3.5 transition-all flex gap-3.5 shadow-sm">
             <!-- Poster -->
-            <div class="w-20 sm:w-24 aspect-[2/3] rounded-xl overflow-hidden bg-obsidian shrink-0 border border-borderline">
+            <div class="w-20 sm:w-24 aspect-[2/3] rounded-xl overflow-hidden bg-cinema shrink-0 border border-borderline">
               <img src="${escapeHtml(posterSrc)}" alt="${escapeHtml(m.title)}"
                 onerror="this.onerror=null;this.src='${fallbackPosterSVG(m.title)}';"
                 class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
@@ -762,37 +1285,43 @@
                   <span class="text-xs text-slate-400 font-medium shrink-0">${escapeHtml(m.year || '')}</span>
                 </div>
 
-                <!-- Genres, Runtime & Date -->
+                <!-- Pick Pill, Runtime & Date -->
                 <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-                  ${genres.map(g => `<span class="px-2 py-0.5 rounded-md bg-obsidian text-[10px] font-medium text-slate-400 border border-borderline">${escapeHtml(g)}</span>`).join('')}
-                  ${m.runtime ? `<span class="text-[10px] text-slate-500">${escapeHtml(m.runtime)}</span>` : ''}
-                  ${m.watchDate ? `<span class="text-[10px] text-slate-500 ml-auto">${escapeHtml(m.watchDate)}</span>` : ''}
+                  ${getPickBadge(m.pickedBy)}
+                  ${m.runtime ? `<span class="text-[10px] text-slate-400">${escapeHtml(m.runtime)}</span>` : ''}
                 </div>
               </div>
 
               <!-- 3-Way Score Row -->
               <div class="mt-3 space-y-2">
                 <div class="grid grid-cols-3 gap-1.5">
-                  <div class="bg-obsidian/90 border border-matt/30 rounded-xl py-1.5 text-center">
+                  <div class="bg-cinema/90 border border-matt/30 rounded-xl py-1.5 text-center">
                     <div class="text-[9px] uppercase tracking-wider font-bold text-matt/80">Matt</div>
                     <div class="text-sm font-extrabold text-matt">${formatScore(m.mattRating)}</div>
                   </div>
-                  <div class="bg-obsidian/90 border border-stacie/30 rounded-xl py-1.5 text-center">
+                  <div class="bg-cinema/90 border border-stacie/30 rounded-xl py-1.5 text-center">
                     <div class="text-[9px] uppercase tracking-wider font-bold text-stacie/80">Stacie</div>
                     <div class="text-sm font-extrabold text-stacie">${formatScore(m.stacieRating)}</div>
                   </div>
-                  <div class="bg-obsidian/90 border border-imdb/30 rounded-xl py-1.5 text-center">
-                    <div class="text-[9px] uppercase tracking-wider font-bold text-imdb/80">IMDb</div>
-                    <div class="text-sm font-extrabold text-imdb">${formatScore(m.imdbRating)}</div>
+                  <div class="bg-cinema/90 border border-gold/30 rounded-xl py-1.5 text-center">
+                    <div class="text-[9px] uppercase tracking-wider font-bold text-gold/80">IMDb</div>
+                    <div class="text-sm font-extrabold text-gold">${formatScore(m.imdbRating)}</div>
                   </div>
                 </div>
 
-                <!-- Agreement Badge -->
-                <div class="flex items-center justify-between">
+                <!-- Agreement Badge & One-Tap Refresh IMDb -->
+                <div class="flex items-center justify-between gap-1">
                   <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${badge.cls}">
                     ${badge.text}
                   </span>
-                  <span class="text-[10px] text-slate-500 group-hover:text-slate-300 transition">Details &rarr;</span>
+                  ${omdbKey ? `
+                    <button type="button" onclick="event.stopPropagation(); refreshImdbScore('${m.id}')" title="Refresh IMDb"
+                      class="p-1 rounded-lg text-gold/70 hover:text-gold hover:bg-gold/10 transition">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                      </svg>
+                    </button>
+                  ` : ''}
                 </div>
               </div>
             </div>
@@ -815,11 +1344,9 @@
       empty.classList.add('hidden');
       grid.innerHTML = list.map(m => {
         const posterSrc = m.poster && m.poster !== 'N/A' ? m.poster : fallbackPosterSVG(m.title);
-        const genres = (m.genre || '').split(',').map(g => g.trim()).filter(Boolean).slice(0, 2);
-
         return `
-          <article class="bg-slatecard border border-borderline rounded-2xl p-3.5 flex gap-3.5">
-            <div onclick="openDetailModal('${m.id}')" class="cursor-pointer w-20 aspect-[2/3] rounded-xl overflow-hidden bg-obsidian shrink-0 border border-borderline">
+          <article class="bg-surface border border-borderline rounded-2xl p-3.5 flex gap-3.5">
+            <div onclick="openDetailModal('${m.id}')" class="cursor-pointer w-20 aspect-[2/3] rounded-xl overflow-hidden bg-cinema shrink-0 border border-borderline">
               <img src="${escapeHtml(posterSrc)}" alt="${escapeHtml(m.title)}"
                 onerror="this.onerror=null;this.src='${fallbackPosterSVG(m.title)}';"
                 class="w-full h-full object-cover" />
@@ -831,8 +1358,8 @@
                   <span class="text-xs text-slate-400 shrink-0">${escapeHtml(m.year || '')}</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-                  ${genres.map(g => `<span class="px-2 py-0.5 rounded-md bg-obsidian text-[10px] font-medium text-slate-400 border border-borderline">${escapeHtml(g)}</span>`).join('')}
-                  <span class="ml-auto text-xs font-extrabold text-imdb">IMDb ${formatScore(m.imdbRating)}</span>
+                  ${getPickBadge(m.pickedBy)}
+                  <span class="ml-auto text-xs font-extrabold text-gold">IMDb ${formatScore(m.imdbRating)}</span>
                 </div>
               </div>
               <button onclick="markWatchedAndRate('${m.id}')" class="mt-3 w-full py-2 rounded-xl bg-gradient-to-r from-sky-500/20 to-rose-500/20 hover:from-sky-500/30 hover:to-rose-500/30 border border-matt/30 text-xs font-bold text-white transition">
@@ -844,8 +1371,490 @@
       }).join('');
     }
 
-    function renderStats() {
-      const watched = movies.filter(m => (m.status || 'watched') === 'watched');
+    // ==================== OSCARS CHECKLIST ====================
+    window.renderOscars = function() {
+      const year = document.getElementById('oscarYearSelect').value;
+      const unseenOnly = document.getElementById('oscarUnseenToggle').checked;
+      const banner2027 = document.getElementById('oscar2027Banner');
+      const progressCard = document.getElementById('oscarProgressCard');
+      const container = document.getElementById('oscarCategories');
+
+      let yearData = OSCARS_DATA[year];
+      if (year === '2027') {
+        if (customOscars2027 && Object.keys(customOscars2027).length > 0) {
+          yearData = { ceremony: '99th Academy Awards (2027)', categories: customOscars2027 };
+          banner2027.classList.add('hidden');
+          progressCard.classList.remove('hidden');
+        } else {
+          // Countdown to Jan 21, 2027
+          const target = new Date('2027-01-21T08:30:00-05:00');
+          const diffDays = Math.max(0, Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24)));
+          document.getElementById('oscar2027Countdown').textContent =
+            diffDays > 0 ? `${diffDays} days until nominations morning (Jan 21, 2027)` : 'Nominations day is here!';
+          banner2027.classList.remove('hidden');
+          progressCard.classList.add('hidden');
+          container.innerHTML = '';
+          return;
+        }
+      } else {
+        banner2027.classList.add('hidden');
+        progressCard.classList.remove('hidden');
+      }
+
+      // Build lookup map of user's movies by normalized title
+      const movieMap = new Map();
+      movies.forEach(m => {
+        const key = normalizeTitle(m.title);
+        // Prefer watched entry over watchlist if duplicates exist
+        if (!movieMap.has(key) || m.status === 'watched') {
+          movieMap.set(key, m);
+        }
+      });
+
+      // Calculate unique films across all 5 categories
+      const uniqueTitles = new Set();
+      const watchedUnique = new Set();
+      Object.values(yearData.categories).forEach(nominees => {
+        nominees.forEach(n => {
+          const key = normalizeTitle(n.movie);
+          uniqueTitles.add(key);
+          const match = movieMap.get(key);
+          if (match && (match.status || 'watched') === 'watched') {
+            watchedUnique.add(key);
+          }
+        });
+      });
+
+      const totalUnique = uniqueTitles.size;
+      const watchedCount = watchedUnique.size;
+      const pct = totalUnique ? Math.round((watchedCount / totalUnique) * 100) : 0;
+
+      document.getElementById('oscarCeremonyTitle').textContent = yearData.ceremony;
+      document.getElementById('oscarProgressText').textContent = `${watchedCount} of ${totalUnique} unique films watched (${pct}%)`;
+      document.getElementById('oscarProgressBar').style.width = `${pct}%`;
+
+      // Render categories
+      let html = '';
+      if (year === '2027') {
+        html += `<div class="flex justify-end"><button onclick="openBallotModal()" class="text-xs font-bold text-gold hover:underline">Edit 2027 Ballot</button></div>`;
+      }
+
+      for (const [catName, nominees] of Object.entries(yearData.categories)) {
+        const filtered = nominees.filter(n => {
+          if (!unseenOnly) return true;
+          const match = movieMap.get(normalizeTitle(n.movie));
+          return !(match && (match.status || 'watched') === 'watched');
+        });
+
+        if (unseenOnly && filtered.length === 0) continue;
+
+        html += `
+          <div class="bg-surface border border-borderline rounded-2xl overflow-hidden">
+            <div class="px-4 py-3 bg-cinema/60 border-b border-borderline flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-gold uppercase tracking-wider">${escapeHtml(catName)}</h3>
+              <span class="text-xs text-slate-400 font-semibold">${filtered.length} ${filtered.length === 1 ? 'nominee' : 'nominees'}</span>
+            </div>
+            <div class="divide-y divide-borderline">
+              ${filtered.map(n => {
+                const match = movieMap.get(normalizeTitle(n.movie));
+                const isWatched = match && (match.status || 'watched') === 'watched';
+                const isWatchlist = match && match.status === 'watchlist';
+                const safeTitleAttr = escapeHtml(n.movie).replace(/'/g, "\\'");
+
+                return `
+                  <div class="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${n.winner ? 'bg-gold/[0.06]' : ''}">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        ${n.winner ? `<span class="text-gold text-sm" title="Winner">🏆</span>` : ''}
+                        <span class="font-bold text-sm ${n.winner ? 'text-gold' : 'text-white'}">
+                          ${n.person ? `${escapeHtml(n.person)} <span class="text-slate-400 font-normal">—</span> ${escapeHtml(n.movie)}` : escapeHtml(n.movie)}
+                        </span>
+                        ${n.winner ? `<span class="px-1.5 py-0.5 rounded bg-gold/20 text-gold text-[10px] font-extrabold uppercase">Winner</span>` : ''}
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                      ${isWatched ? `
+                        <button onclick="openDetailModal('${match.id}')" class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold hover:bg-emerald-500/25 transition">
+                          <span>✓ Watched</span>
+                          <span class="text-matt ml-1">M:${formatScore(match.mattRating)}</span>
+                          <span class="text-stacie">S:${formatScore(match.stacieRating)}</span>
+                          <span class="text-gold">I:${formatScore(match.imdbRating)}</span>
+                        </button>
+                      ` : isWatchlist ? `
+                        <span class="px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 text-[11px] font-bold">Watchlist</span>
+                        <button onclick="markWatchedAndRate('${match.id}')" class="px-3 py-1 rounded-lg bg-matt/20 hover:bg-matt/30 border border-matt/40 text-matt text-xs font-bold transition">Rate</button>
+                      ` : `
+                        <button onclick="quickAddWatchlistFromTitle('${safeTitleAttr}')" class="px-2.5 py-1 rounded-lg bg-cinema hover:bg-surfacehover border border-borderline text-slate-300 text-xs font-semibold transition">+ Watchlist</button>
+                        <button onclick="openAddModalPrefilled('${safeTitleAttr}')" class="px-3 py-1 rounded-lg bg-gradient-to-r from-sky-500/25 to-rose-500/25 hover:from-sky-500/40 hover:to-rose-500/40 border border-matt/40 text-white text-xs font-bold transition">Rate</button>
+                      `}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (!html) {
+        html = `<div class="text-center py-12 bg-surface/50 border border-dashed border-borderline rounded-2xl text-sm text-emerald-400 font-bold">🎉 You've watched every single nominee for ${year}!</div>`;
+      }
+      container.innerHTML = html;
+    };
+
+    window.quickAddWatchlistFromTitle = async function(title) {
+      let extra = {};
+      if (omdbKey) {
+        try {
+          const res = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(omdbKey)}&t=${encodeURIComponent(title)}`);
+          const d = await res.json();
+          if (d.Response === 'True') {
+            extra = {
+              year: d.Year || '',
+              runtime: d.Runtime !== 'N/A' ? d.Runtime : '',
+              genre: d.Genre !== 'N/A' ? d.Genre : '',
+              plot: d.Plot !== 'N/A' ? d.Plot : '',
+              poster: d.Poster !== 'N/A' ? d.Poster : '',
+              imdbId: d.imdbID || '',
+              imdbRating: (d.imdbRating && d.imdbRating !== 'N/A') ? Number(parseFloat(d.imdbRating).toFixed(1)) : null
+            };
+          }
+        } catch {}
+      }
+      try {
+        await addDoc(moviesColRef, {
+          title, status: 'watchlist', pickedBy: 'Mutual',
+          mattRating: null, stacieRating: null, watchDate: '',
+          mattNote: '', stacieNote: '', createdAt: Date.now(), updatedAt: Date.now(),
+          ...extra
+        });
+        showToast(`Added "${title}" to Watchlist`, 'success');
+      } catch (err) {
+        handleFirestoreError(err);
+      }
+    };
+
+    window.openAddModalPrefilled = function(title) {
+      openAddModal('watched');
+      document.getElementById('fieldTitle').value = title;
+      if (omdbKey) {
+        document.getElementById('omdbSearchInput').value = title;
+        triggerOmdbSearch(title);
+      }
+    };
+
+    // 2027 Ballot Editor
+    window.openBallotModal = function() {
+      const ta = document.getElementById('ballotInput');
+      ta.value = customOscars2027 ? JSON.stringify(customOscars2027, null, 2) : '';
+      document.getElementById('ballotModal').classList.remove('hidden');
+    };
+    window.closeBallotModal = () => document.getElementById('ballotModal').classList.add('hidden');
+
+    window.save2027Ballot = async function() {
+      const raw = document.getElementById('ballotInput').value.trim();
+      if (!raw) {
+        await setDoc(settingsDocRef, { customOscars2027: null }, { merge: true });
+        showToast('2027 ballot cleared', 'info');
+        closeBallotModal();
+        return;
+      }
+      let parsed = null;
+      try {
+        parsed = JSON.parse(raw);
+      } catch {
+        // Parse simple plain-text ballot
+        parsed = {};
+        let currentCat = 'Best Picture';
+        raw.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+          const lower = line.toLowerCase();
+          if (lower.startsWith('best ')) {
+            currentCat = line.replace(/:$/, '').trim();
+            if (!parsed[currentCat]) parsed[currentCat] = [];
+          } else {
+            if (!parsed[currentCat]) parsed[currentCat] = [];
+            const winner = /\(w\)/i.test(line);
+            const clean = line.replace(/\(w\)/ig, '').trim();
+            if (clean.includes(' - ')) {
+              const [person, movie] = clean.split(' - ').map(s => s.trim());
+              parsed[currentCat].push({ person, movie, winner });
+            } else {
+              parsed[currentCat].push({ movie: clean, winner });
+            }
+          }
+        });
+      }
+      try {
+        await setDoc(settingsDocRef, { customOscars2027: parsed }, { merge: true });
+        showToast('2027 Oscars ballot saved!', 'success');
+        closeBallotModal();
+      } catch (err) {
+        handleFirestoreError(err);
+      }
+    };
+
+    // ==================== "PICK FOR US" SPINNER ====================
+    window.openSpinnerModal = function(mode = 'watchlist') {
+      setSpinnerMode(mode);
+      document.getElementById('spinnerResult').classList.add('hidden');
+      // Populate Watchlist genres dynamically
+      const wl = movies.filter(m => m.status === 'watchlist');
+      const genres = new Set();
+      wl.forEach(m => (m.genre || '').split(',').map(g => g.trim()).filter(Boolean).forEach(g => genres.add(g)));
+      const sel = document.getElementById('wlSpinGenre');
+      sel.innerHTML = '<option value="any">Any Genre</option>' +
+        [...genres].sort().map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+
+      document.getElementById('spinnerModal').classList.remove('hidden');
+    };
+    window.closeSpinnerModal = () => document.getElementById('spinnerModal').classList.add('hidden');
+
+    window.setSpinnerMode = function(mode) {
+      spinnerMode = mode;
+      const wlBtn = document.getElementById('spinModeWatchlist');
+      const dBtn = document.getElementById('spinModeDiscover');
+      wlBtn.className = 'py-2 rounded-lg text-xs font-bold transition ' + (mode === 'watchlist' ? 'bg-surfacehover text-gold shadow' : 'text-slate-400');
+      dBtn.className = 'py-2 rounded-lg text-xs font-bold transition ' + (mode === 'discover' ? 'bg-surfacehover text-matt shadow' : 'text-slate-400');
+
+      document.getElementById('spinWatchlistControls').classList.toggle('hidden', mode !== 'watchlist');
+      document.getElementById('spinDiscoverControls').classList.toggle('hidden', mode !== 'discover');
+
+      if (mode === 'discover') {
+        const hasKey = Boolean(tmdbKey && tmdbKey.trim());
+        document.getElementById('noTmdbBanner').classList.toggle('hidden', hasKey);
+        document.getElementById('tmdbFiltersWrap').classList.toggle('hidden', !hasKey);
+      }
+      document.getElementById('spinnerResult').classList.add('hidden');
+    };
+
+    window.runWatchlistSpin = function() {
+      const maxRt = document.getElementById('wlSpinRuntime').value;
+      const genre = document.getElementById('wlSpinGenre').value;
+      const resEl = document.getElementById('spinnerResult');
+
+      let pool = movies.filter(m => m.status === 'watchlist');
+      if (maxRt !== 'any') {
+        const limit = parseInt(maxRt, 10);
+        pool = pool.filter(m => {
+          const mins = parseRuntimeMins(m.runtime);
+          return !mins || mins <= limit;
+        });
+      }
+      if (genre !== 'any') {
+        pool = pool.filter(m => (m.genre || '').toLowerCase().includes(genre.toLowerCase()));
+      }
+
+      if (pool.length === 0) {
+        resEl.classList.remove('hidden');
+        resEl.innerHTML = `<div class="p-4 rounded-2xl bg-cinema border border-borderline text-center text-xs text-slate-400">No Watchlist movies match those filters. Try loosening them or switching to Discover New!</div>`;
+        return;
+      }
+
+      // Fun slot animation
+      resEl.classList.remove('hidden');
+      let ticks = 0;
+      const interval = setInterval(() => {
+        const temp = pool[Math.floor(Math.random() * pool.length)];
+        resEl.innerHTML = `
+          <div class="animate-slot p-4 rounded-2xl bg-cinema border border-gold/40 text-center">
+            <p class="text-[11px] uppercase tracking-wider text-gold font-bold">Spinning...</p>
+            <p class="text-lg font-extrabold text-white mt-1 truncate">${escapeHtml(temp.title)}</p>
+          </div>
+        `;
+        ticks++;
+        if (ticks >= 10) {
+          clearInterval(interval);
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          const posterSrc = pick.poster && pick.poster !== 'N/A' ? pick.poster : fallbackPosterSVG(pick.title);
+          resEl.innerHTML = `
+            <div class="p-4 rounded-2xl bg-cinema border border-gold/50 space-y-3">
+              <div class="flex gap-3.5">
+                <img src="${escapeHtml(posterSrc)}" onerror="this.onerror=null;this.src='${fallbackPosterSVG(pick.title)}';"
+                  class="w-20 aspect-[2/3] rounded-xl object-cover border border-borderline shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-gold">Tonight's Pick</span>
+                  <h4 class="text-base font-extrabold text-white leading-snug mt-0.5">${escapeHtml(pick.title)}</h4>
+                  <p class="text-xs text-slate-400 mt-1">${[pick.year, pick.runtime, pick.imdbRating ? 'IMDb ' + pick.imdbRating : ''].filter(Boolean).join(' • ')}</p>
+                  ${pick.plot ? `<p class="text-xs text-slate-300 mt-2 line-clamp-3">${escapeHtml(pick.plot)}</p>` : ''}
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="runWatchlistSpin()" class="flex-1 py-2 rounded-xl bg-surface hover:bg-surfacehover border border-borderline text-xs font-bold text-slate-300">Spin Again</button>
+                <button onclick="closeSpinnerModal(); markWatchedAndRate('${pick.id}')" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-rose-500 text-xs font-bold text-white">Rate Now</button>
+              </div>
+            </div>
+          `;
+        }
+      }, 85);
+    };
+
+    window.runDiscoverSpin = async function() {
+      if (!tmdbKey) return;
+      const resEl = document.getElementById('spinnerResult');
+      resEl.classList.remove('hidden');
+      resEl.innerHTML = `<div class="p-6 rounded-2xl bg-cinema border border-borderline text-center text-xs text-matt font-semibold">Searching TMDB catalog...</div>`;
+
+      const yearOpt = document.getElementById('tmdbYear').value;
+      const ratingOpt = document.getElementById('tmdbRating').value;
+      const genreOpt = document.getElementById('tmdbGenre').value;
+      const runtimeOpt = document.getElementById('tmdbRuntime').value;
+
+      const params = new URLSearchParams({
+        api_key: tmdbKey,
+        language: 'en-US',
+        include_adult: 'false',
+        'vote_count.gte': '100',
+        sort_by: 'popularity.desc'
+      });
+
+      if (yearOpt === '2020s') {
+        params.set('primary_release_date.gte', '2020-01-01');
+        params.set('primary_release_date.lte', '2026-12-31');
+      } else if (yearOpt === '2010s') {
+        params.set('primary_release_date.gte', '2010-01-01');
+        params.set('primary_release_date.lte', '2019-12-31');
+      } else if (yearOpt === 'classic') {
+        params.set('primary_release_date.lte', '1999-12-31');
+      } else if (yearOpt !== 'any') {
+        params.set('primary_release_year', yearOpt);
+      }
+
+      if (ratingOpt !== 'any') params.set('vote_average.gte', ratingOpt);
+      if (genreOpt !== 'any') params.set('with_genres', genreOpt);
+      if (runtimeOpt !== 'any') params.set('with_runtime.lte', runtimeOpt);
+
+      try {
+        // First request to see total pages, then pick a random page (1–5) for variety
+        const firstRes = await fetch(`https://api.themoviedb.org/3/discover/movie?${params.toString()}&page=1`);
+        const firstData = await firstRes.json();
+        if (!firstData.results || firstData.results.length === 0) {
+          resEl.innerHTML = `<div class="p-4 rounded-2xl bg-cinema border border-borderline text-center text-xs text-slate-400">No movies found for those filters. Try widening the year or rating!</div>`;
+          return;
+        }
+
+        const maxPage = Math.min(firstData.total_pages || 1, 5);
+        const randPage = Math.floor(Math.random() * maxPage) + 1;
+        const pageData = randPage === 1 ? firstData : await (await fetch(`https://api.themoviedb.org/3/discover/movie?${params.toString()}&page=${randPage}`)).json();
+
+        const watchedSet = new Set(movies.filter(m => (m.status || 'watched') === 'watched').map(m => normalizeTitle(m.title)));
+        const candidates = (pageData.results || []).filter(r => !watchedSet.has(normalizeTitle(r.title)));
+
+        if (candidates.length === 0) {
+          resEl.innerHTML = `<div class="p-4 rounded-2xl bg-cinema border border-borderline text-center text-xs text-slate-400">You've already watched everything on this page! Spin again for another batch.</div>`;
+          return;
+        }
+
+        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+        const year = (pick.release_date || '').slice(0, 4);
+        const poster = pick.poster_path ? `https://image.tmdb.org/t/p/w500${pick.poster_path}` : fallbackPosterSVG(pick.title);
+
+        // Fetch external_ids & runtime from TMDB, then live IMDb score via OMDb if key exists
+        let imdbScore = pick.vote_average ? Number(pick.vote_average.toFixed(1)) : null;
+        let scoreLabel = 'TMDB';
+        let imdbId = '';
+        let runtimeStr = '';
+
+        try {
+          const detailRes = await fetch(`https://api.themoviedb.org/3/movie/${pick.id}?api_key=${encodeURIComponent(tmdbKey)}&append_to_response=external_ids`);
+          const detail = await detailRes.json();
+          if (detail.runtime) runtimeStr = `${detail.runtime} min`;
+          imdbId = detail.external_ids?.imdb_id || detail.imdb_id || '';
+          if (imdbId && omdbKey) {
+            const omdbRes = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(omdbKey)}&i=${encodeURIComponent(imdbId)}`);
+            const omdb = await omdbRes.json();
+            if (omdb.Response === 'True' && omdb.imdbRating && omdb.imdbRating !== 'N/A') {
+              imdbScore = Number(parseFloat(omdb.imdbRating).toFixed(1));
+              scoreLabel = 'IMDb';
+            }
+          }
+        } catch {}
+
+        window._lastDiscoverPick = {
+          title: pick.title, year, poster, plot: pick.overview || '',
+          imdbRating: imdbScore, imdbId, runtime: runtimeStr, genre: ''
+        };
+
+        resEl.innerHTML = `
+          <div class="p-4 rounded-2xl bg-cinema border border-matt/40 space-y-3">
+            <div class="flex gap-3.5">
+              <img src="${escapeHtml(poster)}" onerror="this.onerror=null;this.src='${fallbackPosterSVG(pick.title)}';"
+                class="w-20 sm:w-24 aspect-[2/3] rounded-xl object-cover border border-borderline shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-matt">Discovered</span>
+                  ${imdbScore ? `<span class="px-2 py-0.5 rounded-md bg-gold/15 text-gold text-xs font-extrabold">${scoreLabel} ${imdbScore}</span>` : ''}
+                </div>
+                <h4 class="text-base font-extrabold text-white leading-snug mt-0.5">${escapeHtml(pick.title)}</h4>
+                <p class="text-xs text-slate-400 mt-0.5">${[year, runtimeStr].filter(Boolean).join(' • ')}</p>
+                <p class="text-xs text-slate-300 mt-2 line-clamp-4 leading-relaxed">${escapeHtml(pick.overview || 'No overview available.')}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="runDiscoverSpin()" class="py-2 rounded-xl bg-surface hover:bg-surfacehover border border-borderline text-xs font-bold text-slate-300">Spin Again</button>
+              <button onclick="addDiscoverToWatchlist()" class="py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-xs font-bold text-gold">+ Watchlist</button>
+              <button onclick="rateDiscoverNow()" class="py-2 rounded-xl bg-gradient-to-r from-sky-500 to-rose-500 text-xs font-bold text-white">Rate Now</button>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        console.error(err);
+        resEl.innerHTML = `<div class="p-4 rounded-2xl bg-cinema border border-rose-500/30 text-center text-xs text-rose-400">Could not reach TMDB. Double-check your TMDB v3 API key in Settings.</div>`;
+      }
+    };
+
+    window.addDiscoverToWatchlist = async function() {
+      const p = window._lastDiscoverPick;
+      if (!p) return;
+      try {
+        await addDoc(moviesColRef, {
+          ...p, status: 'watchlist', pickedBy: 'Mutual',
+          mattRating: null, stacieRating: null, watchDate: '',
+          mattNote: '', stacieNote: '', createdAt: Date.now(), updatedAt: Date.now()
+        });
+        showToast(`Added "${p.title}" to Watchlist!`, 'success');
+        closeSpinnerModal();
+      } catch (err) {
+        handleFirestoreError(err);
+      }
+    };
+
+    window.rateDiscoverNow = function() {
+      const p = window._lastDiscoverPick;
+      if (!p) return;
+      closeSpinnerModal();
+      openAddModal('watched');
+      document.getElementById('fieldTitle').value = p.title || '';
+      document.getElementById('fieldYear').value = p.year || '';
+      document.getElementById('fieldPoster').value = p.poster || '';
+      document.getElementById('fieldPlot').value = p.plot || '';
+      document.getElementById('fieldRuntime').value = p.runtime || '';
+      document.getElementById('fieldImdbId').value = p.imdbId || '';
+      document.getElementById('fieldImdbRating').value = p.imdbRating ?? '';
+    };
+
+    // ==================== STATS DASHBOARD + YEAR-IN-REVIEW ====================
+    function populateStatsYearDropdown() {
+      const sel = document.getElementById('statsYearSelect');
+      const currentVal = sel.value || 'all';
+      const years = new Set();
+      movies.filter(m => (m.status || 'watched') === 'watched' && m.watchDate).forEach(m => {
+        const y = m.watchDate.slice(0, 4);
+        if (/^\d{4}$/.test(y)) years.add(y);
+      });
+      const sorted = [...years].sort((a, b) => b.localeCompare(a));
+      sel.innerHTML = '<option value="all">All Time</option>' +
+        sorted.map(y => `<option value="${y}">${y} Review</option>`).join('');
+      if (currentVal === 'all' || years.has(currentVal)) sel.value = currentVal;
+    }
+
+    window.renderStats = function() {
+      const yearFilter = document.getElementById('statsYearSelect').value;
+      let watched = movies.filter(m => (m.status || 'watched') === 'watched');
+      if (yearFilter !== 'all') {
+        watched = watched.filter(m => (m.watchDate || '').startsWith(yearFilter));
+      }
+
       document.getElementById('statTotal').textContent = watched.length;
 
       const mattScores = watched.map(m => m.mattRating).filter(v => typeof v === 'number');
@@ -861,27 +1870,76 @@
       document.getElementById('statStacieAvg').textContent = sAvg !== null ? sAvg.toFixed(2) : '—';
       document.getElementById('statImdbAvg').textContent = iAvg !== null ? iAvg.toFixed(2) : '—';
 
+      const bothRated = watched.filter(m => typeof m.mattRating === 'number' && typeof m.stacieRating === 'number');
+      if (bothRated.length) {
+        const avgDiff = avg(bothRated.map(m => Math.abs(m.mattRating - m.stacieRating)));
+        const matchPct = Math.max(0, Math.round((1 - (avgDiff / 9)) * 100));
+        document.getElementById('statTasteMatch').textContent = `${matchPct}%`;
+      } else {
+        document.getElementById('statTasteMatch').textContent = '—';
+      }
+
       const badge = document.getElementById('tougherCriticBadge');
       if (mAvg !== null && sAvg !== null) {
         const diff = Math.abs(mAvg - sAvg).toFixed(2);
         if (mAvg < sAvg) {
-          badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border border-matt/40 bg-matt/15 text-matt';
-          badge.textContent = `Tougher Critic: Matt (-${diff} avg)`;
+          badge.className = 'px-3 py-1.5 rounded-full text-xs font-bold border border-matt/40 bg-matt/15 text-matt';
+          badge.textContent = `Tougher Critic: Matt (-${diff})`;
         } else if (sAvg < mAvg) {
-          badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border border-stacie/40 bg-stacie/15 text-stacie';
-          badge.textContent = `Tougher Critic: Stacie (-${diff} avg)`;
+          badge.className = 'px-3 py-1.5 rounded-full text-xs font-bold border border-stacie/40 bg-stacie/15 text-stacie';
+          badge.textContent = `Tougher Critic: Stacie (-${diff})`;
         } else {
-          badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border border-emerald-500/40 bg-emerald-500/15 text-emerald-400';
+          badge.className = 'px-3 py-1.5 rounded-full text-xs font-bold border border-emerald-500/40 bg-emerald-500/15 text-emerald-400';
           badge.textContent = 'Dead Even Critics!';
         }
       } else {
-        badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border border-borderline bg-slatecard text-slate-400';
-        badge.textContent = 'Rate more movies to compare';
+        badge.className = 'px-3 py-1.5 rounded-full text-xs font-bold border border-borderline bg-surface text-slate-400';
+        badge.textContent = 'Rate more to compare';
       }
 
-      const bothRated = watched.filter(m => typeof m.mattRating === 'number' && typeof m.stacieRating === 'number');
+      // Pick Master Card
+      const mattPicks = watched.filter(m => m.pickedBy === 'Matt');
+      const staciePicks = watched.filter(m => m.pickedBy === 'Stacie');
+      const pickAvg = (arr) => {
+        const scores = arr.flatMap(m => [m.mattRating, m.stacieRating].filter(v => typeof v === 'number'));
+        return avg(scores);
+      };
+      const mpAvg = pickAvg(mattPicks);
+      const spAvg = pickAvg(staciePicks);
+      const stacieOnMattPicks = avg(mattPicks.map(m => m.stacieRating).filter(v => typeof v === 'number'));
+      const mattOnStaciePicks = avg(staciePicks.map(m => m.mattRating).filter(v => typeof v === 'number'));
 
-      // 1. Biggest Disagreement
+      const leader = (mpAvg !== null && spAvg !== null)
+        ? (mpAvg > spAvg ? `<span class="text-matt">Matt leads!</span>` : spAvg > mpAvg ? `<span class="text-stacie">Stacie leads!</span>` : `<span class="text-emerald-400">Tied!</span>`)
+        : `<span class="text-slate-400">Tag picks to compete</span>`;
+
+      document.getElementById('pickMasterCard').innerHTML = `
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white">Pick Master Showdown</h3>
+            <p class="text-xs text-slate-400">Whose movie night picks score higher?</p>
+          </div>
+          <div class="text-xs font-extrabold">${leader}</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-cinema/80 border border-matt/25 rounded-xl p-3.5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-matt">Matt's Picks (${mattPicks.length})</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Stacie rates them: <span class="text-stacie font-bold">${stacieOnMattPicks !== null ? stacieOnMattPicks.toFixed(2) : '—'}</span></p>
+            </div>
+            <div class="text-xl font-extrabold text-matt">${mpAvg !== null ? mpAvg.toFixed(2) : '—'}</div>
+          </div>
+          <div class="bg-cinema/80 border border-stacie/25 rounded-xl p-3.5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-stacie">Stacie's Picks (${staciePicks.length})</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Matt rates them: <span class="text-matt font-bold">${mattOnStaciePicks !== null ? mattOnStaciePicks.toFixed(2) : '—'}</span></p>
+            </div>
+            <div class="text-xl font-extrabold text-stacie">${spAvg !== null ? spAvg.toFixed(2) : '—'}</div>
+          </div>
+        </div>
+      `;
+
+      // Highlight Cards
       const disEl = document.getElementById('cardDisagreement');
       if (bothRated.length) {
         const biggest = [...bothRated].sort((a, b) => Math.abs(b.mattRating - b.stacieRating) - Math.abs(a.mattRating - a.stacieRating))[0];
@@ -903,7 +1961,6 @@
         disEl.innerHTML = `<span class="text-xs text-slate-500">Biggest Disagreement: Need movies rated by both.</span>`;
       }
 
-      // 2. Biggest Hot Take
       const hotEl = document.getElementById('cardHotTake');
       const withImdb = bothRated.filter(m => typeof m.imdbRating === 'number');
       if (withImdb.length) {
@@ -913,23 +1970,21 @@
           return gb - ga;
         })[0];
         const combined = (biggest.mattRating + biggest.stacieRating) / 2;
-        const diff = combined - biggest.imdbRating;
-        const verb = diff >= 0 ? 'Loved it more' : 'Harsher than IMDb';
+        const verb = combined >= biggest.imdbRating ? 'Loved it more' : 'Harsher than IMDb';
         hotEl.innerHTML = `
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-imdb">Biggest Hot Take</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold">Biggest Hot Take</span>
             <h4 class="text-base font-bold text-white mt-1 truncate">${escapeHtml(biggest.title)}</h4>
           </div>
           <div class="mt-3 flex items-center justify-between text-xs">
             <span class="text-slate-300 font-semibold">You: ${combined.toFixed(1)} vs IMDb: ${biggest.imdbRating.toFixed(1)}</span>
-            <span class="px-2 py-0.5 rounded-full bg-imdb/15 text-imdb font-bold">${verb}</span>
+            <span class="px-2 py-0.5 rounded-full bg-gold/15 text-gold font-bold">${verb}</span>
           </div>
         `;
       } else {
         hotEl.innerHTML = `<span class="text-xs text-slate-500">Biggest Hot Take: Need IMDb + both ratings.</span>`;
       }
 
-      // 3. Perfect Match
       const matchEl = document.getElementById('cardPerfectMatch');
       if (bothRated.length) {
         const best = [...bothRated].sort((a, b) => {
@@ -971,8 +2026,6 @@
       document.getElementById('distributionChart').innerHTML = buckets.map(b => {
         const mc = mattScores.filter(s => s >= b.min && s < b.max).length;
         const sc = stacieScores.filter(s => s >= b.min && s < b.max).length;
-        const mw = Math.round((mc / maxCount) * 100);
-        const sw = Math.round((sc / maxCount) * 100);
         return `
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs font-semibold text-slate-400">
@@ -980,17 +2033,17 @@
               <span><span class="text-matt">${mc}</span> / <span class="text-stacie">${sc}</span></span>
             </div>
             <div class="space-y-1">
-              <div class="h-2.5 bg-obsidian rounded-full overflow-hidden">
-                <div class="h-full bg-matt rounded-full transition-all duration-500" style="width: ${mw}%"></div>
+              <div class="h-2.5 bg-cinema rounded-full overflow-hidden">
+                <div class="h-full bg-matt rounded-full transition-all duration-500" style="width: ${Math.round((mc / maxCount) * 100)}%"></div>
               </div>
-              <div class="h-2.5 bg-obsidian rounded-full overflow-hidden">
-                <div class="h-full bg-stacie rounded-full transition-all duration-500" style="width: ${sw}%"></div>
+              <div class="h-2.5 bg-cinema rounded-full overflow-hidden">
+                <div class="h-full bg-stacie rounded-full transition-all duration-500" style="width: ${Math.round((sc / maxCount) * 100)}%"></div>
               </div>
             </div>
           </div>
         `;
       }).join('');
-    }
+    };
 
     // ==================== DETAIL MODAL ====================
     window.openDetailModal = function(id) {
@@ -1006,7 +2059,7 @@
               <span class="${colorCls}">${label}</span>
               <span class="${colorCls}">${formatScore(val)} / 10</span>
             </div>
-            <div class="h-2.5 bg-obsidian rounded-full overflow-hidden border border-borderline">
+            <div class="h-2.5 bg-cinema rounded-full overflow-hidden border border-borderline">
               <div class="h-full ${barBg} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
             </div>
           </div>
@@ -1022,43 +2075,44 @@
             <div class="min-w-0">
               <h3 class="text-lg sm:text-xl font-extrabold text-white leading-tight">${escapeHtml(m.title)}</h3>
               <p class="text-xs text-slate-400 mt-1">${[m.year, m.runtime, m.watchDate ? 'Watched ' + m.watchDate : ''].filter(Boolean).join(' • ')}</p>
-              <div class="flex flex-wrap gap-1.5 mt-2">
+              <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                ${getPickBadge(m.pickedBy)}
                 ${(m.genre || '').split(',').map(g => g.trim()).filter(Boolean).map(g =>
-                  `<span class="px-2 py-0.5 rounded-md bg-obsidian text-[11px] text-slate-300 border border-borderline">${escapeHtml(g)}</span>`
+                  `<span class="px-2 py-0.5 rounded-md bg-cinema text-[11px] text-slate-300 border border-borderline">${escapeHtml(g)}</span>`
                 ).join('')}
               </div>
             </div>
           </div>
-          <button onclick="closeDetailModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slatehover shrink-0">
+          <button onclick="closeDetailModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surfacehover shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
 
         ${m.plot ? `<p class="text-sm text-slate-300 leading-relaxed">${escapeHtml(m.plot)}</p>` : ''}
 
-        <div class="bg-obsidian/60 border border-borderline rounded-2xl p-4 space-y-3">
+        <div class="bg-cinema/60 border border-borderline rounded-2xl p-4 space-y-3">
           ${bar("Matt's Score", m.mattRating, 'text-matt', 'bg-matt')}
           ${bar("Stacie's Score", m.stacieRating, 'text-stacie', 'bg-stacie')}
-          ${bar("IMDb Score", m.imdbRating, 'text-imdb', 'bg-imdb')}
+          ${bar("IMDb Score", m.imdbRating, 'text-gold', 'bg-gold')}
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="bg-obsidian/60 border border-matt/25 rounded-xl p-3">
+          <div class="bg-cinema/60 border border-matt/25 rounded-xl p-3">
             <p class="text-[11px] font-bold uppercase text-matt mb-1">Matt's Note</p>
             <p class="text-xs text-slate-300">${m.mattNote ? escapeHtml(m.mattNote) : '<span class="text-slate-500 italic">No note yet</span>'}</p>
           </div>
-          <div class="bg-obsidian/60 border border-stacie/25 rounded-xl p-3">
+          <div class="bg-cinema/60 border border-stacie/25 rounded-xl p-3">
             <p class="text-[11px] font-bold uppercase text-stacie mb-1">Stacie's Note</p>
             <p class="text-xs text-slate-300">${m.stacieNote ? escapeHtml(m.stacieNote) : '<span class="text-slate-500 italic">No note yet</span>'}</p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 pt-1">
-          ${(omdbApiKey && (m.imdbId || m.title)) ? `
-            <button onclick="refreshImdbScore('${m.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-imdb/15 hover:bg-imdb/25 border border-imdb/30 text-xs font-bold text-imdb transition">
+          ${omdbKey ? `
+            <button onclick="refreshImdbScore('${m.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/30 text-xs font-bold text-gold transition">
               Refresh IMDb
             </button>` : ''}
-          <button onclick="closeDetailModal(); openEditModal('${m.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-slatehover hover:bg-slate-700 border border-borderline text-xs font-bold text-white transition">
+          <button onclick="closeDetailModal(); openEditModal('${m.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-surfacehover hover:bg-slate-700 border border-borderline text-xs font-bold text-white transition">
             Edit
           </button>
           <button onclick="confirmDeleteMovie('${m.id}')" class="py-2.5 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-bold text-rose-400 transition">
@@ -1069,7 +2123,6 @@
 
       document.getElementById('detailModal').classList.remove('hidden');
     };
-
     window.closeDetailModal = () => document.getElementById('detailModal').classList.add('hidden');
 
     // ==================== ADD / EDIT MODAL ====================
@@ -1080,16 +2133,12 @@
       document.getElementById('formModalTitle').textContent = 'Add Movie';
       document.getElementById('fieldWatchDate').value = todayISO();
       document.getElementById('formDeleteBtn').classList.add('hidden');
-      document.getElementById('formRefreshImdbWrap').classList.add('hidden');
 
-      document.getElementById('mattNotRated').checked = false;
-      document.getElementById('stacieNotRated').checked = false;
-      syncRating('matt', 8.0);
-      syncRating('stacie', 8.0);
-      toggleRatingInput('matt');
-      toggleRatingInput('stacie');
+      setRatingFromValue('matt', null);
+      setRatingFromValue('stacie', null);
 
       setFormStatus(defaultStatus);
+      setPickedBy('Mutual');
       updateOmdbSearchVisibility();
       document.getElementById('omdbSearchInput').value = '';
       document.getElementById('omdbResults').classList.add('hidden');
@@ -1113,21 +2162,13 @@
       document.getElementById('fieldPlot').value = m.plot || '';
       document.getElementById('fieldMattNote').value = m.mattNote || '';
       document.getElementById('fieldStacieNote').value = m.stacieNote || '';
-
       document.getElementById('formDeleteBtn').classList.remove('hidden');
-      document.getElementById('formRefreshImdbWrap').classList.toggle('hidden', !(omdbApiKey && m.imdbId));
 
-      const mHas = typeof m.mattRating === 'number';
-      document.getElementById('mattNotRated').checked = !mHas;
-      syncRating('matt', mHas ? m.mattRating : 8.0);
-      toggleRatingInput('matt');
-
-      const sHas = typeof m.stacieRating === 'number';
-      document.getElementById('stacieNotRated').checked = !sHas;
-      syncRating('stacie', sHas ? m.stacieRating : 8.0);
-      toggleRatingInput('stacie');
+      setRatingFromValue('matt', m.mattRating);
+      setRatingFromValue('stacie', m.stacieRating);
 
       setFormStatus(forceStatus || m.status || 'watched');
+      setPickedBy(m.pickedBy || 'Mutual');
       updateOmdbSearchVisibility();
       document.getElementById('omdbResults').classList.add('hidden');
       document.getElementById('formModal').classList.remove('hidden');
@@ -1137,38 +2178,100 @@
       openEditModal(id, 'watched');
       document.getElementById('fieldWatchDate').value = todayISO();
     };
-
     window.closeFormModal = () => document.getElementById('formModal').classList.add('hidden');
 
     window.setFormStatus = function(status) {
       formStatus = status;
-      const wBtn = document.getElementById('statusBtnWatched');
-      const wlBtn = document.getElementById('statusBtnWatchlist');
-      wBtn.className = 'py-2 rounded-lg text-xs font-bold transition ' + (status === 'watched' ? 'bg-slatehover text-white shadow' : 'text-slate-400');
-      wlBtn.className = 'py-2 rounded-lg text-xs font-bold transition ' + (status === 'watchlist' ? 'bg-slatehover text-white shadow' : 'text-slate-400');
+      document.getElementById('statusBtnWatched').className = 'py-2 rounded-lg text-xs font-bold transition ' + (status === 'watched' ? 'bg-surfacehover text-white shadow' : 'text-slate-400');
+      document.getElementById('statusBtnWatchlist').className = 'py-2 rounded-lg text-xs font-bold transition ' + (status === 'watchlist' ? 'bg-surfacehover text-white shadow' : 'text-slate-400');
       document.getElementById('ratingsSection').classList.toggle('hidden', status !== 'watched');
       document.getElementById('watchDateWrap').classList.toggle('hidden', status !== 'watched');
     };
 
-    window.syncRating = function(who, val) {
-      const clamped = Math.min(10, Math.max(1, parseFloat(val) || 1));
-      document.getElementById(`${who}Slider`).value = clamped;
-      document.getElementById(`${who}Number`).value = clamped;
+    window.setPickedBy = function(who) {
+      formPickedBy = who;
+      document.getElementById('pickBtnMatt').className = 'py-2 rounded-lg text-xs font-bold transition ' + (who === 'Matt' ? 'bg-matt/20 text-matt border border-matt/40' : 'text-slate-400');
+      document.getElementById('pickBtnStacie').className = 'py-2 rounded-lg text-xs font-bold transition ' + (who === 'Stacie' ? 'bg-stacie/20 text-stacie border border-stacie/40' : 'text-slate-400');
+      document.getElementById('pickBtnMutual').className = 'py-2 rounded-lg text-xs font-bold transition ' + (who === 'Mutual' ? 'bg-surfacehover text-white shadow' : 'text-slate-400');
     };
 
-    window.toggleRatingInput = function(who) {
-      const notRated = document.getElementById(`${who}NotRated`).checked;
-      document.getElementById(`${who}InputGroup`).classList.toggle('opacity-30', notRated);
-      document.getElementById(`${who}InputGroup`).classList.toggle('pointer-events-none', notRated);
+    // ==================== 1–10 + .5 RATING PICKER ====================
+    function setRatingFromValue(who, val) {
+      if (typeof val === 'number' && !isNaN(val)) {
+        const rounded = Math.min(10, Math.max(1, Math.round(val * 2) / 2));
+        const base = Math.floor(rounded);
+        const half = base < 10 && (rounded - base) >= 0.5;
+        formRatings[who] = { base, half };
+      } else {
+        formRatings[who] = { base: null, half: false };
+      }
+      renderRatingPicker(who);
+    }
+
+    function getRatingValue(who) {
+      const r = formRatings[who];
+      if (r.base === null) return null;
+      return Number((r.base + (r.half && r.base < 10 ? 0.5 : 0)).toFixed(1));
+    }
+
+    window.selectRatingBase = function(who, num) {
+      const cur = formRatings[who];
+      formRatings[who] = {
+        base: num,
+        half: num === 10 ? false : cur.half
+      };
+      renderRatingPicker(who);
     };
+
+    window.toggleRatingHalf = function(who) {
+      const cur = formRatings[who];
+      if (cur.base === null || cur.base === 10) return;
+      cur.half = !cur.half;
+      renderRatingPicker(who);
+    };
+
+    window.clearRating = function(who) {
+      formRatings[who] = { base: null, half: false };
+      renderRatingPicker(who);
+    };
+
+    function renderRatingPicker(who) {
+      const isMatt = who === 'matt';
+      const cur = formRatings[who];
+      const val = getRatingValue(who);
+
+      const display = document.getElementById(`${who}ScoreDisplay`);
+      display.textContent = val !== null ? val.toFixed(1) : 'Not Rated';
+
+      const activeBtnCls = isMatt
+        ? 'bg-matt text-cinema border-matt shadow-md shadow-matt/25'
+        : 'bg-stacie text-cinema border-stacie shadow-md shadow-stacie/25';
+      const inactiveBtnCls = 'bg-surface hover:bg-surfacehover border-borderline text-slate-300';
+
+      document.querySelectorAll(`#${who}NumberGrid button`).forEach(btn => {
+        const num = parseInt(btn.dataset.num, 10);
+        btn.className = 'py-2.5 rounded-xl text-sm font-bold border transition active:scale-95 ' +
+          (cur.base === num ? activeBtnCls : inactiveBtnCls);
+      });
+
+      const halfBtn = document.getElementById(`${who}HalfBtn`);
+      const halfDisabled = cur.base === null || cur.base === 10;
+      halfBtn.disabled = halfDisabled;
+      if (halfDisabled) {
+        halfBtn.className = 'py-2 rounded-xl text-xs font-extrabold border border-borderline bg-surface/40 text-slate-600 cursor-not-allowed';
+      } else if (cur.half) {
+        halfBtn.className = 'py-2 rounded-xl text-xs font-extrabold border transition active:scale-95 ' + activeBtnCls;
+      } else {
+        halfBtn.className = 'py-2 rounded-xl text-xs font-extrabold border transition active:scale-95 ' + inactiveBtnCls;
+      }
+    }
 
     function updateOmdbSearchVisibility() {
-      const hasKey = Boolean(omdbApiKey && omdbApiKey.trim());
+      const hasKey = Boolean(omdbKey && omdbKey.trim());
       document.getElementById('noKeyBanner').classList.toggle('hidden', hasKey);
       document.getElementById('omdbInputWrap').classList.toggle('hidden', !hasKey);
     }
 
-    // Save Movie Form Handler
     document.getElementById('movieForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const id = document.getElementById('editMovieId').value;
@@ -1184,11 +2287,10 @@
         plot: document.getElementById('fieldPlot').value.trim(),
         imdbId: document.getElementById('fieldImdbId').value.trim(),
         status: formStatus,
+        pickedBy: formPickedBy,
         watchDate: formStatus === 'watched' ? (document.getElementById('fieldWatchDate').value || todayISO()) : '',
-        mattRating: (formStatus === 'watched' && !document.getElementById('mattNotRated').checked)
-          ? Number(parseFloat(document.getElementById('mattNumber').value).toFixed(1)) : null,
-        stacieRating: (formStatus === 'watched' && !document.getElementById('stacieNotRated').checked)
-          ? Number(parseFloat(document.getElementById('stacieNumber').value).toFixed(1)) : null,
+        mattRating: formStatus === 'watched' ? getRatingValue('matt') : null,
+        stacieRating: formStatus === 'watched' ? getRatingValue('stacie') : null,
         mattNote: document.getElementById('fieldMattNote').value.trim(),
         stacieNote: document.getElementById('fieldStacieNote').value.trim(),
         updatedAt: Date.now()
@@ -1206,33 +2308,28 @@
         }
         closeFormModal();
       } catch (err) {
-        console.error('Save error:', err);
         handleFirestoreError(err);
       }
     });
 
-    // ==================== OMDB LIVE SEARCH & REFRESH ====================
-    document.getElementById('omdbSearchInput').addEventListener('input', (e) => {
-      clearTimeout(omdbDebounceTimer);
-      const q = e.target.value.trim();
+    // ==================== OMDB SEARCH & REFRESH ====================
+    function triggerOmdbSearch(q) {
       const resultsEl = document.getElementById('omdbResults');
-      if (q.length < 2 || !omdbApiKey) {
+      if (q.length < 2 || !omdbKey) {
         resultsEl.classList.add('hidden');
         return;
       }
-
-      omdbDebounceTimer = setTimeout(async () => {
-        const spinner = document.getElementById('omdbSpinner');
-        spinner.classList.remove('hidden');
-        try {
-          const res = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(omdbApiKey)}&s=${encodeURIComponent(q)}&type=movie`);
-          const data = await res.json();
+      const spinner = document.getElementById('omdbSpinner');
+      spinner.classList.remove('hidden');
+      fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(omdbKey)}&s=${encodeURIComponent(q)}&type=movie`)
+        .then(r => r.json())
+        .then(data => {
           if (data.Response === 'True' && data.Search) {
             resultsEl.innerHTML = data.Search.slice(0, 6).map(item => `
-              <button type="button" onclick="selectOmdbMovie('${item.imdbID}')" class="w-full px-3 py-2.5 flex items-center gap-3 hover:bg-slatehover text-left transition">
+              <button type="button" onclick="selectOmdbMovie('${item.imdbID}')" class="w-full px-3 py-2.5 flex items-center gap-3 hover:bg-surfacehover text-left transition">
                 <img src="${item.Poster !== 'N/A' ? escapeHtml(item.Poster) : fallbackPosterSVG(item.Title)}"
                   onerror="this.onerror=null;this.src='${fallbackPosterSVG(item.Title)}';"
-                  class="w-9 h-12 rounded object-cover bg-slatecard shrink-0" />
+                  class="w-9 h-12 rounded object-cover bg-surface shrink-0" />
                 <div class="min-w-0">
                   <div class="text-sm font-semibold text-white truncate">${escapeHtml(item.Title)}</div>
                   <div class="text-xs text-slate-400">${escapeHtml(item.Year)}</div>
@@ -1244,13 +2341,17 @@
             resultsEl.innerHTML = `<div class="p-3 text-xs text-slate-400">${escapeHtml(data.Error || 'No results found')}</div>`;
             resultsEl.classList.remove('hidden');
           }
-        } catch {
+        })
+        .catch(() => {
           resultsEl.innerHTML = `<div class="p-3 text-xs text-rose-400">OMDb lookup failed</div>`;
           resultsEl.classList.remove('hidden');
-        } finally {
-          spinner.classList.add('hidden');
-        }
-      }, 380);
+        })
+        .finally(() => spinner.classList.add('hidden'));
+    }
+
+    document.getElementById('omdbSearchInput').addEventListener('input', (e) => {
+      clearTimeout(omdbDebounceTimer);
+      omdbDebounceTimer = setTimeout(() => triggerOmdbSearch(e.target.value.trim()), 380);
     });
 
     window.selectOmdbMovie = async function(imdbID) {
@@ -1258,7 +2359,7 @@
       const spinner = document.getElementById('omdbSpinner');
       spinner.classList.remove('hidden');
       try {
-        const res = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(omdbApiKey)}&i=${encodeURIComponent(imdbID)}`);
+        const res = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(omdbKey)}&i=${encodeURIComponent(imdbID)}`);
         const d = await res.json();
         if (d.Response === 'True') {
           document.getElementById('fieldTitle').value = d.Title || '';
@@ -1278,35 +2379,20 @@
       }
     };
 
-    window.refreshImdbInForm = async function() {
-      const imdbId = document.getElementById('fieldImdbId').value.trim();
-      if (!imdbId || !omdbApiKey) return;
-      try {
-        const res = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(omdbApiKey)}&i=${encodeURIComponent(imdbId)}`);
-        const d = await res.json();
-        if (d.Response === 'True' && d.imdbRating && d.imdbRating !== 'N/A') {
-          document.getElementById('fieldImdbRating').value = Number(parseFloat(d.imdbRating).toFixed(1));
-          showToast(`IMDb refreshed to ${d.imdbRating}`, 'success');
-        } else {
-          showToast('No IMDb score found', 'error');
-        }
-      } catch {
-        showToast('Refresh failed', 'error');
-      }
-    };
-
     window.refreshImdbScore = async function(id) {
       const m = movies.find(x => x.id === id);
-      if (!m || !omdbApiKey) return;
+      if (!m || !omdbKey) return;
       try {
         const param = m.imdbId ? `i=${encodeURIComponent(m.imdbId)}` : `t=${encodeURIComponent(m.title)}`;
-        const res = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(omdbApiKey)}&${param}`);
+        const res = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(omdbKey)}&${param}`);
         const d = await res.json();
         if (d.Response === 'True' && d.imdbRating && d.imdbRating !== 'N/A') {
           const newScore = Number(parseFloat(d.imdbRating).toFixed(1));
           await updateDoc(doc(db, 'movies', id), { imdbRating: newScore });
           showToast(`IMDb updated to ${newScore}`, 'success');
-          openDetailModal(id);
+          if (!document.getElementById('detailModal').classList.contains('hidden')) {
+            openDetailModal(id);
+          }
         } else {
           showToast('No IMDb rating found', 'error');
         }
@@ -1317,53 +2403,31 @@
 
     // ==================== SETTINGS & CSV EXPORT ====================
     window.openSettingsModal = function() {
-      document.getElementById('settingsOmdbKey').value = omdbApiKey;
-      document.getElementById('omdbTestStatus').classList.add('hidden');
+      document.getElementById('settingsOmdbKey').value = omdbKey;
+      document.getElementById('settingsTmdbKey').value = tmdbKey;
       document.getElementById('settingsModal').classList.remove('hidden');
     };
     window.closeSettingsModal = () => document.getElementById('settingsModal').classList.add('hidden');
 
-    window.testOmdbKey = async function() {
-      const key = document.getElementById('settingsOmdbKey').value.trim();
-      const statusEl = document.getElementById('omdbTestStatus');
-      if (!key) return;
-      statusEl.classList.remove('hidden');
-      statusEl.className = 'text-xs text-slate-400';
-      statusEl.textContent = 'Testing connection...';
+    window.saveApiKeys = async function() {
+      const newOmdb = document.getElementById('settingsOmdbKey').value.trim();
+      const newTmdb = document.getElementById('settingsTmdbKey').value.trim();
       try {
-        const res = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(key)}&i=tt0468569`);
-        const d = await res.json();
-        if (d.Response === 'True') {
-          statusEl.className = 'text-xs text-emerald-400 font-semibold';
-          statusEl.textContent = `Connected! (Verified with "${d.Title}" — IMDb ${d.imdbRating})`;
-        } else {
-          statusEl.className = 'text-xs text-rose-400 font-semibold';
-          statusEl.textContent = d.Error || 'Invalid API key';
-        }
-      } catch {
-        statusEl.className = 'text-xs text-rose-400 font-semibold';
-        statusEl.textContent = 'Network error reaching OMDb';
-      }
-    };
-
-    window.saveOmdbKey = async function() {
-      const key = document.getElementById('settingsOmdbKey').value.trim();
-      try {
-        await setDoc(settingsDocRef, { omdbApiKey: key }, { merge: true });
-        omdbApiKey = key;
-        showToast('OMDb API key saved & synced!', 'success');
+        await setDoc(settingsDocRef, { omdbKey: newOmdb, omdbApiKey: newOmdb, tmdbKey: newTmdb }, { merge: true });
+        omdbKey = newOmdb;
+        tmdbKey = newTmdb;
+        showToast('API keys saved & synced!', 'success');
         closeSettingsModal();
       } catch (err) {
-        console.error('Save key error:', err);
         handleFirestoreError(err);
       }
     };
 
     window.exportCSV = function() {
-      const headers = ['Title', 'Year', 'Status', 'WatchDate', 'MattRating', 'StacieRating', 'IMDbRating', 'Runtime', 'Genre', 'MattNote', 'StacieNote'];
+      const headers = ['Title', 'Year', 'Status', 'PickedBy', 'WatchDate', 'MattRating', 'StacieRating', 'IMDbRating', 'Runtime', 'Genre', 'MattNote', 'StacieNote'];
       const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
       const rows = movies.map(m => [
-        m.title, m.year, m.status, m.watchDate, m.mattRating, m.stacieRating, m.imdbRating, m.runtime, m.genre, m.mattNote, m.stacieNote
+        m.title, m.year, m.status, m.pickedBy || 'Mutual', m.watchDate, m.mattRating, m.stacieRating, m.imdbRating, m.runtime, m.genre, m.mattNote, m.stacieNote
       ].map(esc).join(','));
       const csv = [headers.join(','), ...rows].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1383,12 +2447,10 @@
       confirmCallback = onConfirm;
       document.getElementById('confirmModal').classList.remove('hidden');
     }
-
     window.closeConfirmModal = () => {
       document.getElementById('confirmModal').classList.add('hidden');
       confirmCallback = null;
     };
-
     document.getElementById('confirmActionBtn').addEventListener('click', async () => {
       if (confirmCallback) await confirmCallback();
       closeConfirmModal();
@@ -1408,7 +2470,6 @@
         }
       });
     };
-
     window.confirmDeleteFromForm = function() {
       const id = document.getElementById('editMovieId').value;
       if (id) confirmDeleteMovie(id);
